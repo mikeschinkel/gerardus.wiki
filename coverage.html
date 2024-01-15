@@ -1,0 +1,3709 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>cli: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/mikeschinkel/gerardus/cli/arg.go (18.9%)</option>
+				
+				<option value="file1">github.com/mikeschinkel/gerardus/cli/args.go (0.0%)</option>
+				
+				<option value="file2">github.com/mikeschinkel/gerardus/cli/cli.go (0.0%)</option>
+				
+				<option value="file3">github.com/mikeschinkel/gerardus/cli/cmd_help.go (0.0%)</option>
+				
+				<option value="file4">github.com/mikeschinkel/gerardus/cli/command.go (8.6%)</option>
+				
+				<option value="file5">github.com/mikeschinkel/gerardus/cli/command_invoker.go (0.0%)</option>
+				
+				<option value="file6">github.com/mikeschinkel/gerardus/cli/commands.go (62.7%)</option>
+				
+				<option value="file7">github.com/mikeschinkel/gerardus/cli/flag.go (0.0%)</option>
+				
+				<option value="file8">github.com/mikeschinkel/gerardus/cli/flags.go (17.1%)</option>
+				
+				<option value="file9">github.com/mikeschinkel/gerardus/cli/meets_requirements.go (42.9%)</option>
+				
+				<option value="file10">github.com/mikeschinkel/gerardus/cli/params.go (0.0%)</option>
+				
+				<option value="file11">github.com/mikeschinkel/gerardus/cli/requires.go (16.7%)</option>
+				
+				<option value="file12">github.com/mikeschinkel/gerardus/cli/tokens.go (0.0%)</option>
+				
+				<option value="file13">github.com/mikeschinkel/gerardus/cli/usage.go (0.0%)</option>
+				
+				<option value="file14">github.com/mikeschinkel/gerardus/cli/util.go (4.8%)</option>
+				
+				<option value="file15">github.com/mikeschinkel/gerardus/cli/value_union.go (27.8%)</option>
+				
+				<option value="file16">github.com/mikeschinkel/gerardus/parser/codebase.go (0.0%)</option>
+				
+				<option value="file17">github.com/mikeschinkel/gerardus/parser/fields.go (0.0%)</option>
+				
+				<option value="file18">github.com/mikeschinkel/gerardus/parser/functions.go (0.0%)</option>
+				
+				<option value="file19">github.com/mikeschinkel/gerardus/parser/go_files.go (0.0%)</option>
+				
+				<option value="file20">github.com/mikeschinkel/gerardus/parser/imports.go (0.0%)</option>
+				
+				<option value="file21">github.com/mikeschinkel/gerardus/parser/methods.go (0.0%)</option>
+				
+				<option value="file22">github.com/mikeschinkel/gerardus/parser/mod_files.go (0.0%)</option>
+				
+				<option value="file23">github.com/mikeschinkel/gerardus/parser/module.go (40.0%)</option>
+				
+				<option value="file24">github.com/mikeschinkel/gerardus/parser/module_graph.go (13.4%)</option>
+				
+				<option value="file25">github.com/mikeschinkel/gerardus/parser/module_map.go (0.0%)</option>
+				
+				<option value="file26">github.com/mikeschinkel/gerardus/parser/module_versions.go (100.0%)</option>
+				
+				<option value="file27">github.com/mikeschinkel/gerardus/parser/package.go (81.2%)</option>
+				
+				<option value="file28">github.com/mikeschinkel/gerardus/parser/package_map.go (0.0%)</option>
+				
+				<option value="file29">github.com/mikeschinkel/gerardus/parser/package_type.go (81.8%)</option>
+				
+				<option value="file30">github.com/mikeschinkel/gerardus/parser/package_version.go (70.0%)</option>
+				
+				<option value="file31">github.com/mikeschinkel/gerardus/parser/parser.go (0.0%)</option>
+				
+				<option value="file32">github.com/mikeschinkel/gerardus/parser/project.go (0.0%)</option>
+				
+				<option value="file33">github.com/mikeschinkel/gerardus/parser/safe_maps.go (8.3%)</option>
+				
+				<option value="file34">github.com/mikeschinkel/gerardus/parser/util.go (0.0%)</option>
+				
+				<option value="file35">github.com/mikeschinkel/gerardus/parser/variables.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package cli
+
+import (
+        "fmt"
+        "reflect"
+        "strings"
+
+        "github.com/mikeschinkel/go-serr"
+)
+
+type ArgName string
+
+type ArgRequires int
+
+const (
+        MustExist ArgRequires = 1 &lt;&lt; iota
+        IgnoreExists
+        NotExist
+        EmptyOk
+        MustBeEmpty
+        NotEmpty
+        MustValidate
+)
+
+var _ helper = (*Arg)(nil)
+
+type Arg struct {
+        Name         ArgName
+        Parent       *Command
+        Usage        string
+        Default      interface{}
+        Optional     bool
+        Variadic     bool
+        ExistsFunc   func(Context, any, *Arg) error
+        ValidateFunc func(Context, any, *Arg) error
+        Type         reflect.Kind
+        SetValueFunc func(*Value)
+        Value        *Value
+        Requires     ArgRequires
+        SuccessMsg   string
+}
+
+func NewArg(arg Arg) Arg <span class="cov8" title="1">{
+        if arg.SetValueFunc == nil </span><span class="cov8" title="1">{
+                arg.SetValueFunc = func(*Value) </span>{<span class="cov0" title="0">}</span>
+        }
+        <span class="cov8" title="1">if arg.Type == reflect.Invalid </span><span class="cov8" title="1">{
+                arg.Type = reflect.String
+        }</span>
+        <span class="cov8" title="1">if arg.Value == nil </span><span class="cov8" title="1">{
+                arg.Value = &amp;Value{Type: arg.Type}
+        }</span>
+        <span class="cov8" title="1">return arg</span>
+}
+
+func (arg Arg) Check(requires ArgRequires) bool <span class="cov0" title="0">{
+        return arg.Requires&amp;requires != 0
+}</span>
+
+// EmptyStateSatisfied ensures that values of .Requires for .Args are satisfied
+//
+//goland:noinspection GoUnusedParameter
+func (arg Arg) EmptyStateSatisfied(ctx Context, tt TokenType) (err error) <span class="cov8" title="1">{
+        e := ArgEmptiness(arg.Requires)
+        isZero := arg.Value.IsZero()
+        value := arg.Name
+        name := string(tt) + "_name"
+        if tt == FlagType </span><span class="cov8" title="1">{
+                value = "-" + value
+        }</span>
+        <span class="cov8" title="1">switch </span>{
+        case e == NotEmpty &amp;&amp; isZero:<span class="cov8" title="1">
+                err = ErrTokenValueCannotBeEmpty.Args(name, value)
+                goto end</span>
+        case e == MustBeEmpty &amp;&amp; !isZero:<span class="cov0" title="0">
+                err = ErrTokenValueMustBeEmpty.Args(name, value)
+                goto end</span>
+        }
+end:
+        <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                err = ErrEmptyStateNotSatisfied.Err(err, "arg_name", arg.Name)
+        }</span>
+        <span class="cov8" title="1">return err</span>
+}
+
+func (arg Arg) IsZero() bool <span class="cov0" title="0">{
+        switch arg.Type </span>{
+        case reflect.String:<span class="cov0" title="0">
+                return len(arg.Value.string) == 0</span>
+        case reflect.Int:<span class="cov0" title="0">
+                return arg.Value.int == 0</span>
+        default:<span class="cov0" title="0">
+                panicf("Unhandled type for arg '%s'", arg.Unique())</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+
+func (arg Arg) EmptyOk() Arg <span class="cov8" title="1">{
+        arg.Requires &amp;= ^NotEmpty
+        arg.Requires &amp;= ^MustBeEmpty
+        arg.Requires |= EmptyOk
+        return arg
+}</span>
+func (arg Arg) NotEmpty() Arg <span class="cov0" title="0">{
+        arg.Requires &amp;= ^EmptyOk
+        arg.Requires &amp;= ^MustBeEmpty
+        arg.Requires |= NotEmpty
+        return arg
+}</span>
+func (arg Arg) MustBeEmpty() Arg <span class="cov0" title="0">{
+        arg.Requires &amp;= ^EmptyOk
+        arg.Requires &amp;= ^NotEmpty
+        arg.Requires |= MustBeEmpty
+        return arg
+}</span>
+func (arg Arg) MustExist() Arg <span class="cov0" title="0">{
+        arg.Requires &amp;= ^IgnoreExists
+        arg.Requires &amp;= ^NotExist
+        arg.Requires |= MustExist
+        return arg
+}</span>
+func (arg Arg) IgnoreExists() Arg <span class="cov0" title="0">{
+        arg.Requires &amp;= ^MustExist
+        arg.Requires &amp;= ^NotExist
+        arg.Requires |= IgnoreExists
+        return arg
+}</span>
+func (arg Arg) NotExist() Arg <span class="cov0" title="0">{
+        arg.Requires &amp;= ^MustExist
+        arg.Requires &amp;= ^IgnoreExists
+        arg.Requires |= NotExist
+        return arg
+}</span>
+func (arg Arg) MustValidate() Arg <span class="cov0" title="0">{
+        arg.Requires |= MustValidate
+        return arg
+}</span>
+
+func (arg Arg) ClearCheckFunc() Arg <span class="cov0" title="0">{
+        arg.ExistsFunc = nil
+        return arg
+}</span>
+
+func (arg Arg) DefaultHelp(opts HelpOpts) (help string) <span class="cov0" title="0">{
+        space := strings.Repeat(" ", opts.width-len("Default")-len(Indent))
+        return fmt.Sprintf("%s%s%sDefault: %s%s\n",
+                opts.indent,
+                Indent,
+                Indent,
+                space,
+                arg.Default,
+        )
+}</span>
+
+func (arg Arg) Help(opts HelpOpts) (help string) <span class="cov0" title="0">{
+        opts.signature = string(arg.Name)
+        return arg.help(opts)
+}</span>
+
+func (arg Arg) help(opts HelpOpts) string <span class="cov0" title="0">{
+        sb := strings.Builder{}
+        sb.WriteString(opts.indent)
+        sb.WriteString(Indent)
+        sb.WriteString(opts.signature)
+        sb.WriteByte(':')
+        if arg.Usage != "" </span><span class="cov0" title="0">{
+                sb.WriteByte(' ')
+                sb.WriteString(strings.Repeat(" ", opts.width-len(arg.Name)))
+                sb.WriteString(arg.Usage)
+        }</span>
+        <span class="cov0" title="0">sb.WriteByte('\n')
+        if arg.Default == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if !opts.includeDefault </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if opts.signature[0] == '-' </span><span class="cov0" title="0">{
+                // This is a hack to better align "Default:" with flag signature
+                opts.indent = opts.indent[1:]
+        }</span>
+        <span class="cov0" title="0">sb.WriteString(arg.DefaultHelp(opts))
+</span>end:
+        <span class="cov0" title="0">return sb.String()</span>
+}
+
+func (arg Arg) String() string <span class="cov0" title="0">{
+        return arg.Value.String()
+}</span>
+
+func (arg Arg) Unique() string <span class="cov0" title="0">{
+        return fmt.Sprintf("%s:%s", arg.Parent.Unique(), arg.Name)
+}</span>
+
+func (arg Arg) SignatureHelp() (s string) <span class="cov0" title="0">{
+        if arg.Optional </span><span class="cov0" title="0">{
+                s = fmt.Sprintf(" [&lt;%s&gt;", arg.Name)
+        }</span> else<span class="cov0" title="0"> {
+                s = fmt.Sprintf(" &lt;%s&gt;", arg.Name)
+        }</span>
+        <span class="cov0" title="0">return s</span>
+}
+
+func (arg Arg) noSetFuncAssigned() <span class="cov0" title="0">{
+        panicf("No func(&lt;type&gt;) assigned to property `Set&lt;type&gt;ValFunc` for arg '%s'", arg.Unique())
+}</span>
+
+// callSetArgValueFunc sets the Value for one arg
+func callSetArgValueFunc(arg Arg) Arg <span class="cov0" title="0">{
+        arg.SetValueFunc(arg.Value)
+        return arg
+}</span>
+
+func (arg Arg) CheckExistence(ctx Context) (err error) <span class="cov0" title="0">{
+        var value any
+        var successMsg string
+        var emptyState ArgRequires
+
+        if arg.ExistsFunc == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">emptyState = ArgExistence(arg.Requires)
+        if emptyState == IgnoreExists </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        //goland:noinspection GoSwitchMissingCasesForIotaConsts
+        <span class="cov0" title="0">switch arg.Type </span>{
+        case reflect.String:<span class="cov0" title="0">
+                err = arg.ExistsFunc(ctx, arg.Value.string, &amp;arg)
+                value = arg.Value.string</span>
+        case reflect.Int:<span class="cov0" title="0">
+                err = arg.ExistsFunc(ctx, arg.Value.int, &amp;arg)
+                value = arg.Value.int</span>
+        default:<span class="cov0" title="0">
+                panicf("No func assigned to `ExistsFunc` for arg '%s'", arg.Unique())</span>
+        }
+        <span class="cov0" title="0">successMsg = arg.SuccessMsg
+        switch </span>{
+        case emptyState == MustExist &amp;&amp; err != nil:<span class="cov0" title="0">
+                err = ErrDoesNotExist.Err(err, "arg_name", arg.Name, "value", value)</span>
+        case emptyState == NotExist &amp;&amp; err == nil:<span class="cov0" title="0">
+                err = ErrAlreadyExists.Args("arg_name", arg.Name, "value", value)</span>
+        default:<span class="cov0" title="0">
+                err = nil</span>
+        }
+end:
+        <span class="cov0" title="0">if err != nil &amp;&amp; successMsg != "" </span><span class="cov0" title="0">{
+                err = serr.New(successMsg).Err(err)
+        }</span>
+        <span class="cov0" title="0">return err</span>
+}
+
+func (arg Arg) ValidateByFunc(ctx Context) (err error) <span class="cov0" title="0">{
+        var validateState ArgRequires
+
+        if arg.ValidateFunc == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">validateState = ArgValidation(arg.Requires)
+        if validateState != MustValidate </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        //goland:noinspection GoSwitchMissingCasesForIotaConsts
+        <span class="cov0" title="0">switch arg.Type </span>{
+        case reflect.String:<span class="cov0" title="0">
+                err = arg.ValidateFunc(ctx, arg.Value.string, &amp;arg)</span>
+        case reflect.Int:<span class="cov0" title="0">
+                err = arg.ValidateFunc(ctx, arg.Value.int, &amp;arg)</span>
+        default:<span class="cov0" title="0">
+                panicf("No func assigned to `ValidateFunc` for '%s'", arg.Name)</span>
+        }
+end:
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                err = ErrDoesNotValidate.Err(err, "arg_name", arg.Name)
+        }</span>
+        <span class="cov0" title="0">return err</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package cli
+
+import (
+        "strings"
+)
+
+type Args []Arg
+
+var _ items = (Args)(nil)
+
+func (args Args) DisplayWidth(minWidth int) (width int) <span class="cov0" title="0">{
+        width = minWidth
+        for _, arg := range args </span><span class="cov0" title="0">{
+                width = max(width, len(arg.Name))
+        }</span>
+        <span class="cov0" title="0">return width</span>
+}
+
+func (args Args) Len() int <span class="cov0" title="0">{
+        return len(args)
+}</span>
+
+func (args Args) Helpers() (helpers []helper) <span class="cov0" title="0">{
+        helpers = make([]helper, len(args))
+        for i, flag := range args </span><span class="cov0" title="0">{
+                helpers[i] = flag
+        }</span>
+        <span class="cov0" title="0">return helpers</span>
+}
+
+func (args Args) SignatureHelp() (help string) <span class="cov0" title="0">{
+        optCnt := 0
+        for _, arg := range args </span><span class="cov0" title="0">{
+                help += arg.SignatureHelp()
+                if arg.Optional </span><span class="cov0" title="0">{
+                        optCnt++
+                }</span>
+        }
+        <span class="cov0" title="0">if optCnt &gt; 0 </span><span class="cov0" title="0">{
+                help += strings.Repeat("]", optCnt)
+        }</span>
+        <span class="cov0" title="0">return help</span>
+}
+
+func (args Args) String() (s string) <span class="cov0" title="0">{
+        sb := strings.Builder{}
+        if len(args) == 0 </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">for _, arg := range args </span><span class="cov0" title="0">{
+                sb.WriteString(string(arg.Name))
+                sb.WriteByte(' ')
+        }</span>
+        <span class="cov0" title="0">s = sb.String()
+        s = s[:len(s)-1]
+</span>end:
+        <span class="cov0" title="0">return s</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package cli
+
+import (
+        "flag"
+        "log/slog"
+        "regexp"
+)
+
+var MatchSpaces = regexp.MustCompile(`\s+`)
+
+func Initialize(ctx Context, params Params) (invoker *CommandInvoker, err error) <span class="cov0" title="0">{
+        var flags Flags
+        var cmd *Command
+        var fs *flag.FlagSet
+
+        slog.Info("Initializing commands")
+
+        invoker = NewCommandInvoker(params)
+        args, err := params.Args()
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">cmd, _, err = InvokedCommand(RootCmd, args)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">invoker.Command = cmd
+
+        err = cmd.setArgValues(args)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">err = cmd.callSetArgValueFuncs()
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">fs = flag.NewFlagSet(
+                ExecutableFilepath(params.AppName),
+                flag.ContinueOnError,
+        )
+        fs.SetOutput(StderrWriter)
+        flag.CommandLine = fs
+
+        flags = cmd.InvokedFlags().Initialize(ctx)
+
+        err = flag.CommandLine.Parse(params.Options().StringSlice())
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">flags = flags.callSetValueFuncs()
+        cmd.SetFlags(flags)
+
+</span>end:
+        <span class="cov0" title="0">return invoker, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package cli
+
+//goland:noinspection ALL
+var CmdHelp = AddCommandWithFunc(Token(HelpArg), ExecHelp).
+        AddArg(Arg{
+                Name:     CommandArg,
+                Usage:    "Specifies the command to show help for",
+                Optional: true,
+                Variadic: true,
+        }.EmptyOk())
+
+// ExecHelp "implements" the help command by simply delegating to help.Usage() by
+// returning an sentinel error which help.Usage() will recognize and generate the
+// appropriate output.
+func ExecHelp(Context, *CommandInvoker) (err error) <span class="cov0" title="0">{
+        return ErrHelpSentinel
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package cli
+
+import (
+        "fmt"
+        "log/slog"
+        "math"
+        "reflect"
+        "slices"
+        "strings"
+)
+
+type Command struct {
+        Name         Token
+        Parent       *Command
+        ExecFunc     ExecFunc
+        Flags        Flags
+        Args         Args
+        SubCommands  CommandMap
+        invokedFlags Flags
+}
+
+func NewCommand(name Token, ef ExecFunc) *Command <span class="cov8" title="1">{
+        return &amp;Command{
+                Name:        name,
+                ExecFunc:    ef,
+                Flags:       make(Flags, 0),
+                Args:        make(Args, 0),
+                SubCommands: make(CommandMap),
+        }
+}</span>
+
+func (c *Command) FullName() (name string) <span class="cov0" title="0">{
+        if c.Parent == nil </span><span class="cov0" title="0">{
+                name = string(c.Name)
+                goto end</span>
+        }
+        <span class="cov0" title="0">name = fmt.Sprintf("%s %s", c.Parent.FullName(), c.Name)
+        if name[0] == ' ' </span><span class="cov0" title="0">{
+                name = name[1:]
+        }</span>
+end:
+
+        <span class="cov0" title="0">return name</span>
+}
+
+func (c *Command) IsLeaf() bool <span class="cov0" title="0">{
+        return len(c.SubCommands) == 0
+}</span>
+
+// MeetsRequirements validates args and options passed on the CLI for full command path.
+func (c *Command) MeetsRequirements(ctx Context, tokenCnt int) (err error) <span class="cov0" title="0">{
+        var expected, got int
+        var cmds []*Command
+
+        slog.Info("Validating CLI Args and Flags")
+
+        if c.ExecFunc == nil </span><span class="cov0" title="0">{
+                if c == RootCmd </span><span class="cov0" title="0">{
+                        err = ErrNoCommandSpecified
+                        goto end</span>
+                }
+                // For when using a partial command like 'add' when the command is 'add project'.
+                <span class="cov0" title="0">err = ErrNoExecFuncFound
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">cmds = c.commandPath()
+        for _, cmd := range cmds </span><span class="cov0" title="0">{
+                err = cmd.meetsRequirements(ctx)
+                if err != nil </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+        }
+
+        <span class="cov0" title="0">expected = c.RequiredArgsCount()
+        got = c.ReceivedArgsCount(tokenCnt)
+        if got &lt; expected </span><span class="cov0" title="0">{
+                // TODO: Add 'missing'
+                err = ErrTooFewArgsPassed.Args("expected", expected, "passed", got)
+                goto end</span>
+        }
+        <span class="cov0" title="0">expected = c.DeclaredArgsCount()
+        if got &gt; expected </span><span class="cov0" title="0">{
+                // TODO: Add 'extra'
+                err = ErrTooManyArgsPassed.Args("expected", expected, "passed", got)
+                goto end</span>
+        }
+
+end:
+        <span class="cov0" title="0">return err</span>
+}
+
+type TokenType string
+
+const (
+        ArgType  TokenType = "arg"
+        FlagType TokenType = "option"
+)
+
+// meetsRequirements validates all args and options meet requirements for one command.
+func (c *Command) meetsRequirements(ctx Context) (err error) <span class="cov0" title="0">{
+
+        err = MeetsRequirements(ctx, ArgType, c.Args)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">err = MeetsRequirements(ctx, FlagType, c.Flags)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+end:
+        <span class="cov0" title="0">return err</span>
+}
+
+func (c *Command) Help() string <span class="cov0" title="0">{
+        var helpCmds []string
+        helpCmds = make([]string, 0)
+        for _, subCmd := range c.SubCommands </span><span class="cov0" title="0">{
+                //if !c.IsLeaf() {
+                //        continue
+                //}
+                helpCmds = append(helpCmds, subCmd.subHelp()...)
+        }</span>
+        <span class="cov0" title="0">slices.Sort(helpCmds)
+        return strings.Join(helpCmds, "")</span>
+}
+
+func (c *Command) subHelp() (help []string) <span class="cov0" title="0">{
+        if len(c.SubCommands) == 0 </span><span class="cov0" title="0">{
+                help = []string{c.SignatureHelp()}
+                goto end</span>
+        }
+        <span class="cov0" title="0">for _, subCmd := range c.SubCommands </span><span class="cov0" title="0">{
+                //if !c.IsLeaf() {
+                //        continue
+                //}
+                help = append(help, subCmd.subHelp()...)
+        }</span>
+end:
+        <span class="cov0" title="0">return help</span>
+}
+
+func (c *Command) SignatureHelp() string <span class="cov0" title="0">{
+        var sb = strings.Builder{}
+        sb.WriteString(fmt.Sprintf("%s%s- %s", Indent, Indent, c.FullName()))
+        sb.WriteString(c.Flags.SignatureHelp())
+        sb.WriteString(c.Args.SignatureHelp())
+        sb.WriteByte('\n')
+        return sb.String()
+}</span>
+
+func (c *Command) AddSubCommand(name Token, ef ExecFunc) (cmd *Command) <span class="cov8" title="1">{
+        cmd = NewCommand(name, ef)
+        cmd.Parent = c
+        c.SubCommands[name] = cmd
+        return cmd
+}</span>
+
+func (c *Command) AddFlag(flg Flag) (cmd *Command) <span class="cov8" title="1">{
+        flg.Parent = c
+        if flg.Default == nil </span><span class="cov8" title="1">{
+                switch flg.Type </span>{
+                case reflect.String:<span class="cov8" title="1">
+                        flg.Default = ""</span>
+                case reflect.Int:<span class="cov0" title="0">
+                        flg.Default = 0</span>
+                default:<span class="cov0" title="0">
+                        flg.noSetFuncAssigned()</span>
+                }
+        }
+        <span class="cov8" title="1">c.Flags = append(c.Flags, flg)
+        return c</span>
+}
+
+// Unique returns the unique name for a command which includes its ancestor
+// commands, e.g.:
+//
+//   - `help`
+//   - `add codebase`
+//   - `add project`
+//   - `map`
+//   - `foo bar baz`
+func (c *Command) Unique() (s string) <span class="cov0" title="0">{
+        sb := strings.Builder{}
+        cmd := c
+        cmdNames := make([]string, 1)
+        if len(cmd.Name) == 0 </span><span class="cov0" title="0">{
+                cmdNames[0] = "root"
+        }</span> else<span class="cov0" title="0"> {
+                cmdNames[0] = string(cmd.Name)
+        }</span>
+        <span class="cov0" title="0">if len(cmd.SubCommands) == 0 </span><span class="cov0" title="0">{
+                s = cmdNames[0]
+                goto end</span>
+        }
+        <span class="cov0" title="0">for c.Parent != nil </span><span class="cov0" title="0">{
+                cmd = c.Parent
+                cmdNames = append(cmdNames, string(cmd.Name))
+        }</span>
+        <span class="cov0" title="0">slices.Reverse(cmdNames)
+        for _, name := range cmdNames </span><span class="cov0" title="0">{
+                sb.WriteString(name)
+                sb.WriteByte('-')
+        }</span>
+        <span class="cov0" title="0">s = sb.String()
+        s = s[:len(s)-1]
+</span>end:
+        <span class="cov0" title="0">return s</span>
+}
+
+func (c *Command) String() string <span class="cov0" title="0">{
+        return string(c.Name)
+}</span>
+
+// commandDepth returns how deep the command is.
+// e.g. `myapp -a 10 -b hello foo bar baz` would be commandDepth 3 for `foo bar baz`
+func (c *Command) commandDepth() (n int) <span class="cov0" title="0">{
+        p := c
+        for p.Parent != nil </span><span class="cov0" title="0">{
+                p = p.Parent
+                n++
+        }</span>
+        <span class="cov0" title="0">return n</span>
+}
+
+// setArgValues sets the Value values
+func (c *Command) setArgValues(args Tokens) (err error) <span class="cov0" title="0">{
+        var index, depth int
+        depth = c.commandDepth()
+        if depth &lt;= len(args) </span><span class="cov0" title="0">{
+                args = args[depth:]
+        }</span>
+        // Loop through all args defined for this command
+        <span class="cov0" title="0">for _, arg := range c.Args </span><span class="cov0" title="0">{
+                if index &gt;= len(args) </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                // If we received the arg on the CLI then assign it
+                <span class="cov0" title="0">arg.Value = NewValue(arg.Type, args[index])
+                c.Args[index] = arg
+                index++</span>
+        }
+end:
+        <span class="cov0" title="0">return err</span>
+}
+
+// callSetArgValueFuncs calls the SetValueFunc for each arg
+func (c *Command) callSetArgValueFuncs() (err error) <span class="cov0" title="0">{
+        for i, arg := range c.Args </span><span class="cov0" title="0">{
+                c.Args[i] = callSetArgValueFunc(arg)
+        }</span>
+        <span class="cov0" title="0">return err</span>
+}
+
+// RequiredArgsCount returns the number of required args
+func (c *Command) RequiredArgsCount() (cnt int) <span class="cov0" title="0">{
+        for _, arg := range c.Args </span><span class="cov0" title="0">{
+                if arg.Optional </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">cnt++</span>
+        }
+        <span class="cov0" title="0">return cnt</span>
+}
+
+// OptionalArgsCount returns the number of optional args
+func (c *Command) OptionalArgsCount() (cnt int) <span class="cov0" title="0">{
+        return c.DeclaredArgsCount() - c.RequiredArgsCount()
+}</span>
+
+// DeclaredArgsCount returns the number of total args; required and optional
+func (c *Command) DeclaredArgsCount() (cnt int) <span class="cov0" title="0">{
+        cnt = len(c.Args)
+        switch </span>{
+        case cnt == 0:<span class="cov0" title="0">
+                goto end</span>
+        case c.Args[cnt-1].Variadic:<span class="cov0" title="0">
+                cnt = math.MaxInt
+                goto end</span>
+        }
+end:
+        <span class="cov0" title="0">return cnt</span>
+}
+
+// ReceivedArgsCount returns number of args received on command line. Example: If
+// the command is "make widget" and the os.Args has:
+//
+//        "/path/to/maker make widget -v -n foo bar baz"
+//
+// then ReceivedArgsCount returns 3 for "foo bar baz."
+func (c *Command) ReceivedArgsCount(tokenCnt int) int <span class="cov0" title="0">{
+        return tokenCnt - c.commandDepth()
+}</span>
+
+func (c *Command) AddArg(arg Arg) (cmd *Command) <span class="cov8" title="1">{
+        arg.Parent = c
+        c.Args = append(c.Args, NewArg(arg))
+        return c
+}</span>
+
+func (c *Command) SetFlagDefault(name, value string) <span class="cov0" title="0">{
+        for i, f := range c.Flags </span><span class="cov0" title="0">{
+                if f.Name != ArgName(name) </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">c.Flags[i].Default = value
+                goto end</span>
+        }
+end:
+}
+
+func (c *Command) SetFlags(flags Flags) Flags <span class="cov0" title="0">{
+        unsetFlags := flags
+        for i, flag := range flags </span><span class="cov0" title="0">{
+                n := c.Flags.Index(flag.Name)
+                if n != -1 </span><span class="cov0" title="0">{
+                        c.Flags[n] = flag
+                        unsetFlags = unsetFlags.Remove(i)
+                        continue</span>
+                }
+                <span class="cov0" title="0">if c.Parent == nil </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">unsetFlags = c.Parent.SetFlags(unsetFlags)</span>
+        }
+        <span class="cov0" title="0">return unsetFlags</span>
+}
+
+// InvokedFlags returns all the flags for th invoked command, including all
+// parent flags including the root flags.
+func (c *Command) InvokedFlags() (flags Flags) <span class="cov0" title="0">{
+        var cmds []*Command
+        var cmd *Command
+
+        if c.invokedFlags != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">cmds = []*Command{c}
+        cmd = c
+        for cmd.Parent != nil </span><span class="cov0" title="0">{
+                cmds = append(cmds, cmd.Parent)
+                cmd = cmd.Parent
+        }</span>
+        <span class="cov0" title="0">slices.Reverse(cmds)
+        for _, cmd = range cmds </span><span class="cov0" title="0">{
+                if len(cmd.Flags) == 0 </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">flags = append(flags, cmd.Flags...)</span>
+        }
+end:
+        <span class="cov0" title="0">return flags</span>
+}
+
+// commandPath returns a slice of *Command by scanning parents.
+// e.g. `myapp -a 10 -b hello foo bar baz` would be
+//
+//        []Arg{fooArg,barArg,bazArg}
+func (c *Command) commandPath() (cmds []*Command) <span class="cov0" title="0">{
+        if c.Parent == nil </span><span class="cov0" title="0">{
+                // At root, don't use root's name, which should be empty
+                goto end</span>
+        }
+        <span class="cov0" title="0">cmds = append(c.Parent.commandPath(), c)
+</span>end:
+        <span class="cov0" title="0">return cmds</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package cli
+
+import (
+        "log/slog"
+)
+
+type CommandInvoker struct {
+        Tokens    Tokens
+        AppName   string
+        EnvPrefix string
+        Command   *Command
+}
+
+func NewCommandInvoker(params Params) *CommandInvoker <span class="cov0" title="0">{
+        return &amp;CommandInvoker{
+                Tokens:    params.Tokens(),
+                AppName:   params.AppName,
+                EnvPrefix: params.EnvPrefix,
+        }
+}</span>
+
+// MeetsRequirements validates args and options passed on the CLI
+func (i *CommandInvoker) MeetsRequirements(ctx Context) (err error) <span class="cov0" title="0">{
+        slog.Info("Validating CLI Args and Flags")
+        return i.Command.MeetsRequirements(ctx, i.Tokens.Count())
+}</span>
+
+func (i *CommandInvoker) ArgValue(name ArgName) (value *Value) <span class="cov0" title="0">{
+        for _, arg := range i.Args() </span><span class="cov0" title="0">{
+                if arg.Name != name </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">value = arg.Value
+                goto end</span>
+        }
+end:
+        <span class="cov0" title="0">return value</span>
+}
+func (i *CommandInvoker) ArgString(name ArgName) (s string) <span class="cov0" title="0">{
+        value := i.ArgValue(name)
+        if value == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">s = value.String()
+</span>end:
+        <span class="cov0" title="0">return s</span>
+}
+func (i *CommandInvoker) ArgInt(name ArgName) (n int) <span class="cov0" title="0">{
+        value := i.ArgValue(name)
+        if value == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">n = value.Int()
+</span>end:
+        <span class="cov0" title="0">return n</span>
+}
+
+func (i *CommandInvoker) SubCommands() CommandMap <span class="cov0" title="0">{
+        return i.Command.SubCommands
+}</span>
+
+func (i *CommandInvoker) Args() Args <span class="cov0" title="0">{
+        return i.Command.Args
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package cli
+
+import (
+        "log/slog"
+        "strings"
+)
+
+type CommandMap map[Token]*Command
+
+// RootCmd is parent of all top level command and is where global flags will
+// be attached.
+var RootCmd = NewCommand("", nil)
+
+func Commands() CommandMap <span class="cov8" title="1">{
+        return RootCmd.SubCommands
+}</span>
+
+func CommandByName(rootCmd *Command, name string) (cmd *Command, depth int) <span class="cov8" title="1">{
+        var ok bool
+        var cmds CommandMap
+        var cmdNames []string
+
+        if name == "" </span><span class="cov8" title="1">{
+                goto end</span>
+        }
+        <span class="cov8" title="1">cmds = rootCmd.SubCommands
+        cmdNames = MatchSpaces.Split(name, -1)
+        for _, cmdName := range cmdNames </span><span class="cov8" title="1">{
+                depth++
+                cmd, ok = cmds[Token(cmdName)]
+                if !ok </span><span class="cov0" title="0">{
+                        cmd = nil
+                        goto end</span>
+                }
+                <span class="cov8" title="1">if len(cmd.SubCommands) == 0 </span><span class="cov8" title="1">{
+                        goto end</span>
+                }
+                <span class="cov8" title="1">cmds = cmd.SubCommands</span>
+        }
+end:
+        <span class="cov8" title="1">return cmd, depth</span>
+}
+
+func (i *CommandInvoker) InvokeCommand(ctx Context) (err error) <span class="cov0" title="0">{
+        cmd := i.Command
+        slog.Info("Invoking command", "command", cmd.String())
+        err = cmd.ExecFunc(ctx, i)
+        return err
+}</span>
+
+func InvokedCommand(rootCmd *Command, tokens Tokens) (_ *Command, _ int, err error) <span class="cov0" title="0">{
+        var cmdName string
+        var cmd *Command
+        var depth int
+        var cnt int
+
+        cmdName, cnt, err = CommandString(rootCmd, tokens)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">if cnt == 0 </span><span class="cov0" title="0">{
+                cmd = RootCmd
+                goto end</span>
+        }
+        <span class="cov0" title="0">cmd, depth = CommandByName(rootCmd, cmdName)
+        //if cmd != nil {
+        // This assigns "add project" that what which was previously "project"
+        // Not sure we actually want this.
+        //        cmd.Name = cmdName
+        //}
+
+</span>end:
+        <span class="cov0" title="0">return cmd, depth, err</span>
+}
+
+// CommandString returns the full list of commands minus the flags
+func CommandString(rootCmd *Command, tokens Tokens) (cs string, cnt int, err error) <span class="cov8" title="1">{
+        var sb strings.Builder
+        var cmds CommandMap
+
+        cmds = rootCmd.SubCommands
+        sb = strings.Builder{}
+        for i, token := range tokens </span><span class="cov8" title="1">{
+                if token[0] == '-' </span><span class="cov8" title="1">{
+                        // It's a flag, this function doesn't deal with that. So panic.
+                        panicf("CommandString(rootRmd,tokens) expects tokens will have '-flags' filtered out, yet flag '%s' found.", token)
+                }</span>
+                <span class="cov8" title="1">if _, ok := cmds[Token(token)]; !ok </span><span class="cov0" title="0">{
+                        err = ErrCommandNotValid.Args("command", tokens[:i+1])
+                        goto end</span>
+                }
+                <span class="cov8" title="1">sb.WriteString(string(token))
+                sb.WriteByte(' ')
+                cnt++
+                cmds = cmds[token].SubCommands
+                if len(cmds) == 0 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+        }
+        <span class="cov8" title="1">cs = sb.String()
+        if len(cs) == 0 </span><span class="cov8" title="1">{
+                goto end</span>
+        }
+        <span class="cov8" title="1">cs = cs[:len(cs)-1]
+</span>end:
+        <span class="cov8" title="1">return cs, cnt, err</span>
+}
+
+func AddCommand(name Token) (cmd *Command) <span class="cov0" title="0">{
+        return RootCmd.AddSubCommand(name, nil)
+}</span>
+
+func AddCommandWithFunc(name Token, ef ExecFunc) (cmd *Command) <span class="cov8" title="1">{
+        return RootCmd.AddSubCommand(name, ef)
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package cli
+
+import (
+        "flag"
+        "fmt"
+        "reflect"
+)
+
+var _ helper = (*Flag)(nil)
+
+type Flag struct {
+        Switch string
+        Arg
+}
+
+func (f Flag) noSetFuncAssigned() <span class="cov0" title="0">{
+        panicf("No func(&lt;type&gt;) assigned to property `Set&lt;type&gt;ValFunc` for flag '%s'", f.Unique())
+}</span>
+
+//goland:noinspection GoUnusedParameter
+func (f Flag) Initialize(ctx Context) Flag <span class="cov0" title="0">{
+        fu := &amp;Value{Type: f.Type}
+        switch f.Type </span>{
+        case reflect.String:<span class="cov0" title="0">
+                flag.StringVar(&amp;fu.string, f.Switch, f.Default.(string), f.Usage)</span>
+        case reflect.Int:<span class="cov0" title="0">
+                flag.IntVar(&amp;fu.int, f.Switch, f.Default.(int), f.Usage)</span>
+        default:<span class="cov0" title="0">
+                f.noSetFuncAssigned()</span>
+        }
+        <span class="cov0" title="0">f.Value = fu
+        return f</span>
+}
+
+func (f Flag) String() string <span class="cov0" title="0">{
+        return fmt.Sprintf(" [-%s=&lt;%s&gt;]", f.Switch, f.Name)
+}</span>
+
+// Unique returns a string that uniquely identifies a flag for its command
+func (f Flag) Unique() string <span class="cov0" title="0">{
+        return fmt.Sprintf("%s:%s", f.Parent.Unique(), f.Name)
+}</span>
+
+func (f Flag) Help(opts HelpOpts) (help string) <span class="cov0" title="0">{
+        opts.signature = f.signature()
+        return f.help(opts)
+}</span>
+
+func (f Flag) SignatureHelp() string <span class="cov0" title="0">{
+        return fmt.Sprintf(" [%s]", f.signature())
+}</span>
+
+func (f Flag) signature() string <span class="cov0" title="0">{
+        return fmt.Sprintf("-%s=&lt;%s&gt;", f.Switch, f.Name)
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package cli
+
+var _ items = (Flags)(nil)
+
+type Flags []Flag
+
+func (flags Flags) Len() int <span class="cov0" title="0">{
+        return len(flags)
+}</span>
+
+func (flags Flags) Remove(n int) Flags <span class="cov0" title="0">{
+        var end, i int
+        newFlags := flags
+        if n &lt; 0 </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">end = len(newFlags) - 1
+        for i = n; i &lt; end; i++ </span><span class="cov0" title="0">{
+                newFlags[i] = newFlags[i+1]
+        }</span>
+        <span class="cov0" title="0">newFlags = newFlags[:end]
+</span>end:
+        <span class="cov0" title="0">return newFlags</span>
+}
+
+func (flags Flags) Index(name ArgName) (n int) <span class="cov8" title="1">{
+        n = -1
+        for i, flag := range flags </span><span class="cov8" title="1">{
+                if flag.Name != name </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">n = i
+                goto end</span>
+        }
+end:
+        <span class="cov8" title="1">return n</span>
+}
+
+func (flags Flags) Helpers() (helpers []helper) <span class="cov0" title="0">{
+        helpers = make([]helper, len(flags))
+        for i, flag := range flags </span><span class="cov0" title="0">{
+                helpers[i] = flag
+        }</span>
+        <span class="cov0" title="0">return helpers</span>
+}
+
+func (flags Flags) DisplayWidth(minWidth int) (width int) <span class="cov0" title="0">{
+        width = minWidth
+        for _, flag := range flags </span><span class="cov0" title="0">{
+                width = max(width, len(flag.Name))
+        }</span>
+        <span class="cov0" title="0">return</span>
+}
+
+func (flags Flags) SignatureHelp() (s string) <span class="cov0" title="0">{
+        for _, flag := range flags </span><span class="cov0" title="0">{
+                s += flag.SignatureHelp()
+        }</span>
+        <span class="cov0" title="0">return s</span>
+}
+
+// callSetValueFuncs calls the user-supplied f.Arg.SetValueFunc() for each flag
+// that has been invoked for this command either from the CLI or that has a
+// default, and passes that func the value f.Initialize() stored in the flag so
+// that whatever value the user wanted to be initialized got initialized.
+func (flags Flags) callSetValueFuncs() Flags <span class="cov0" title="0">{
+        for i, f := range flags </span><span class="cov0" title="0">{
+                flags[i].Arg = callSetArgValueFunc(f.Arg)
+        }</span>
+        <span class="cov0" title="0">return flags</span>
+}
+
+// Initialize initializes the flag package flags by calling the flag package's
+// flag.&lt;Type&gt;Var() function on a pointer to f.Arg.Value.&lt;type&gt; so that this flag
+// 'f' will get the values passed on the command line, or the defaults if not
+// passed.
+func (flags Flags) Initialize(ctx Context) Flags <span class="cov0" title="0">{
+        for i, f := range flags </span><span class="cov0" title="0">{
+                flags[i] = f.Initialize(ctx)
+        }</span>
+        <span class="cov0" title="0">return flags</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package cli
+
+import (
+        "errors"
+        "regexp"
+        "strings"
+
+        "github.com/mikeschinkel/go-serr"
+)
+
+type RequirementsMeeters []RequirementsMeeter
+type RequirementsMeeter interface {
+        EmptyStateSatisfied(Context, TokenType) error
+        CheckExistence(Context) error
+        ValidateByFunc(Context) error
+}
+
+func onMeetRequirementsPanic() <span class="cov8" title="1">{
+        if r := recover(); r != nil </span><span class="cov0" title="0">{
+                switch t := r.(type) </span>{
+                case string:<span class="cov0" title="0">
+                        switch </span>{
+                        case strings.Contains(t, ": method is nil but DataStoreQueries."):<span class="cov0" title="0">
+                                // Example: DataStoreQueriesStub.LoadProjectByNameFunc: method is nil but DataStoreQueries.LoadProjectByName was just called
+                                f := regexp.MustCompile(`^DataStoreQueriesStub\.([^:]+):`).FindStringSubmatch(t)
+                                if len(f) == 2 </span><span class="cov0" title="0">{
+                                        panicf("TODO: tt.queries.%s was not yet set in table test data.", f[1])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">panicf("ERROR on cli.MeetRequirements(): %v", r)</span>
+        }
+}
+
+func MeetsRequirements[S ~[]RM, RM RequirementsMeeter](ctx Context, tt TokenType, rms S) (err error) <span class="cov8" title="1">{
+        defer onMeetRequirementsPanic()
+
+        // Check NotExist, MustExist or IgnoreExists requirements
+        err = EmptyStateSatisfied(ctx, tt, rms)
+        if err != nil </span><span class="cov8" title="1">{
+                if errors.Is(err, ErrEmptyStateNotSatisfied) </span><span class="cov8" title="1">{
+                        err = err.(serr.SError).CloneUnwrap()
+                }</span>
+                <span class="cov8" title="1">goto end</span>
+        }
+
+        <span class="cov0" title="0">err = ValidateByFunc(ctx, rms)
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, ErrDoesNotValidate) </span><span class="cov0" title="0">{
+                        err = err.(serr.SError).CloneUnwrap()
+                }</span>
+                <span class="cov0" title="0">goto end</span>
+        }
+
+        <span class="cov0" title="0">err = CheckExistence(ctx, rms)
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, ErrDoesNotExist) </span><span class="cov0" title="0">{
+                        err = err.(serr.SError).CloneUnwrap()
+                }</span>
+                <span class="cov0" title="0">goto end</span>
+        }
+end:
+        <span class="cov8" title="1">return err</span>
+}
+
+func EmptyStateSatisfied[S ~[]RM, RM RequirementsMeeter](ctx Context, tt TokenType, rms S) (err error) <span class="cov8" title="1">{
+        return forEachRequirement(ctx, rms, func(ctx Context, rm RequirementsMeeter) error </span><span class="cov8" title="1">{
+                return rm.EmptyStateSatisfied(ctx, tt)
+        }</span>)
+}
+
+func ValidateByFunc[S ~[]RM, RM RequirementsMeeter](ctx Context, rms S) (err error) <span class="cov0" title="0">{
+        return forEachRequirement(ctx, rms, func(ctx Context, rm RequirementsMeeter) error </span><span class="cov0" title="0">{
+                return rm.ValidateByFunc(ctx)
+        }</span>)
+}
+
+func CheckExistence[S ~[]RM, RM RequirementsMeeter](ctx Context, rms S) (err error) <span class="cov0" title="0">{
+        return forEachRequirement(ctx, rms, func(ctx Context, rm RequirementsMeeter) error </span><span class="cov0" title="0">{
+                return rm.CheckExistence(ctx)
+        }</span>)
+}
+
+func forEachRequirement[S ~[]RM, RM RequirementsMeeter](ctx Context, rms S, check func(Context, RequirementsMeeter) error) (err error) <span class="cov8" title="1">{
+        for _, rm := range rms </span><span class="cov8" title="1">{
+                err = check(ctx, rm)
+                if err != nil </span><span class="cov8" title="1">{
+                        goto end</span>
+                }
+        }
+end:
+        <span class="cov8" title="1">return err</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package cli
+
+type Params struct {
+        AppName   string
+        EnvPrefix string
+        OSArgs    []string
+        tokens    Tokens
+}
+
+func (p Params) Tokens() Tokens <span class="cov0" title="0">{
+        if p.tokens != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">p.tokens = make(Tokens, len(p.OSArgs))
+        for i, a := range p.OSArgs </span><span class="cov0" title="0">{
+                p.tokens[i] = Token(a)
+        }</span>
+end:
+        <span class="cov0" title="0">return p.tokens</span>
+}
+
+func (p Params) Args() (Tokens, error) <span class="cov0" title="0">{
+        return p.Tokens().Args()
+}</span>
+
+func (p Params) Options() Tokens <span class="cov0" title="0">{
+        return p.Tokens().Options()
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package cli
+
+// ArgExistence will return only one of the three existence modes, so it can be
+// checked with case statement or simple equals (=).
+func ArgExistence(requires ArgRequires) ArgRequires <span class="cov0" title="0">{
+        return requires &amp; (IgnoreExists | MustExist | NotExist)
+}</span>
+
+// ArgEmptiness will return only one of the three emptiness modes, so it can be
+// checked with case statement or simple equals (=).
+func ArgEmptiness(requires ArgRequires) ArgRequires <span class="cov8" title="1">{
+        return requires &amp; (EmptyOk | MustBeEmpty | NotEmpty)
+}</span>
+
+// ArgValidation ArgEmptiness will return MustValidate if set, otherwise 0, so it
+// can be checked with simple equals (=).
+func ArgValidation(requires ArgRequires) ArgRequires <span class="cov0" title="0">{
+        return requires &amp; MustValidate
+}</span>
+
+func AndRequires(requires ...ArgRequires) (ar ArgRequires) <span class="cov0" title="0">{
+        for _, r := range requires </span><span class="cov0" title="0">{
+                ar &amp;= r
+        }</span>
+        <span class="cov0" title="0">return ar</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package cli
+
+import (
+        "fmt"
+        "strings"
+)
+
+type Token string
+type Tokens []Token
+
+// Join joins a slice of Tokens into a strings.
+// It is a copy of strings.Join() with small changes for tokens.
+func (tt Tokens) Join(sep string) string <span class="cov0" title="0">{
+        const maxInt = int(^uint(0) &gt;&gt; 1)
+
+        switch len(tt) </span>{
+        case 0:<span class="cov0" title="0">
+                return ""</span>
+        case 1:<span class="cov0" title="0">
+                return string(tt[0])</span>
+        }
+
+        <span class="cov0" title="0">var n int
+        if len(sep) &gt; 0 </span><span class="cov0" title="0">{
+                if len(sep) &gt;= maxInt/(len(tt)-1) </span><span class="cov0" title="0">{
+                        panic("strings: Join output length overflow")</span>
+                }
+                <span class="cov0" title="0">n += len(sep) * (len(tt) - 1)</span>
+        }
+        <span class="cov0" title="0">for _, elem := range tt </span><span class="cov0" title="0">{
+                if len(elem) &gt; maxInt-n </span><span class="cov0" title="0">{
+                        panic("strings: Join output length overflow")</span>
+                }
+                <span class="cov0" title="0">n += len(elem)</span>
+        }
+
+        <span class="cov0" title="0">var b strings.Builder
+        b.Grow(n)
+        b.WriteString(string(tt[0]))
+        for _, s := range tt[1:] </span><span class="cov0" title="0">{
+                b.WriteString(sep)
+                b.WriteString(string(s))
+        }</span>
+        <span class="cov0" title="0">return b.String()</span>
+}
+
+// Args returns the tokens from os.Args that are not a `-flag` ot its value
+func (tt Tokens) Args() (_ Tokens, err error) <span class="cov0" title="0">{
+        var skipNext bool
+        args := make(Tokens, 0)
+        index := 0
+        for _, token := range tt[1:] </span><span class="cov0" title="0">{
+                if skipNext </span><span class="cov0" title="0">{
+                        // Skip the value for the prior `-flag`
+                        skipNext = false
+                        continue</span>
+                }
+                <span class="cov0" title="0">if token[0] != '-' </span><span class="cov0" title="0">{
+                        // It's not a flag, collect it
+                        args = append(args, token)
+                        index++
+                        continue</span>
+                }
+                <span class="cov0" title="0">if len(args) &gt; 0 </span><span class="cov0" title="0">{
+                        // Flags specified after args, return error
+                        err = ErrOptionAfterArgs.Args(
+                                "option", token,
+                                "args", args.Join(" "),
+                        )
+                        goto end</span>
+                }
+                <span class="cov0" title="0">if !strings.Contains(string(token), "=") </span><span class="cov0" title="0">{
+                        // It's in format of `-flag value`, not `-flag=value` so ignore the next token as
+                        // it is a value and not an arg (aka part of the command.)
+                        skipNext = true
+                        continue</span>
+                }
+        }
+        <span class="cov0" title="0">tt = args[:index]
+</span>end:
+        <span class="cov0" title="0">return tt, err</span>
+}
+
+func (tt Tokens) Count() int <span class="cov0" title="0">{
+        return len(tt) - 1
+}</span>
+
+func (tt Tokens) StringSlice() (ss []string) <span class="cov0" title="0">{
+        ss = make([]string, len(tt))
+        for i, t := range tt </span><span class="cov0" title="0">{
+                ss[i] = string(t)
+        }</span>
+        <span class="cov0" title="0">return ss</span>
+}
+
+func (tt Tokens) Options() Tokens <span class="cov0" title="0">{
+        var option Token
+
+        options := make(Tokens, len(tt))
+        index := 0
+        for _, token := range tt[1:] </span><span class="cov0" title="0">{
+                if option != "" </span><span class="cov0" title="0">{
+                        option = ""
+                        options[index] = Token(fmt.Sprintf("%s=%s", option, token))
+                        index++
+                        continue</span>
+                }
+                <span class="cov0" title="0">if token[0] != '-' </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">if strings.Contains(string(token), "=") </span><span class="cov0" title="0">{
+                        options[index] = token
+                        index++
+                        continue</span>
+                }
+                <span class="cov0" title="0">option = token</span>
+        }
+        <span class="cov0" title="0">return options[:index]</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package cli
+
+import (
+        "errors"
+        "fmt"
+        "io"
+        "strings"
+
+        "github.com/mikeschinkel/go-lib"
+)
+
+type Help struct {
+        invoker             *CommandInvoker
+        SetStderrWriterFunc func(io.Writer)
+}
+
+func NewHelp(invoker *CommandInvoker) Help <span class="cov0" title="0">{
+        return Help{
+                invoker: invoker,
+        }
+}</span>
+
+func (h Help) Usage(err error, w io.Writer) <span class="cov0" title="0">{
+        // Set the stdErr writer
+        h.SetStderrWriterFunc(w)
+        StdErr(h.GetUsage(err))
+}</span>
+
+func (h Help) GetUsage(err error) (help string) <span class="cov0" title="0">{
+
+        switch h.commandType(err) </span>{
+        case RootCommand:<span class="cov0" title="0">
+                help = h.rootCmdHelp(err)</span>
+        case BranchCommand:<span class="cov0" title="0">
+                help = h.branchCmdHelp(err)</span>
+        case LeafCommand:<span class="cov0" title="0">
+                help = h.leafCmdHelp(err)</span>
+        case HelpCommand:<span class="cov0" title="0">
+                help = h.helpCmdHelp()</span>
+        default:<span class="cov0" title="0">
+                panicf("Undefined command type %d for '%s'",
+                        h.commandType(err),
+                        h.command().Name,
+                )</span>
+        }
+        <span class="cov0" title="0">return help</span>
+}
+
+func (h Help) command() *Command <span class="cov0" title="0">{
+        return h.invoker.Command
+}</span>
+
+func (h Help) withCommand(cmd *Command) Help <span class="cov0" title="0">{
+        h.invoker.Command = cmd
+        return h
+}</span>
+func (h Help) withTokens(tokens Tokens) Help <span class="cov0" title="0">{
+        h.invoker.Tokens = tokens
+        return h
+}</span>
+
+func (h Help) cmdForHelp() (cmd *Command, tokens Tokens) <span class="cov0" title="0">{
+        var first, name string
+
+        tokens = h.invoker.Tokens
+        if len(tokens) &gt;= 2 </span><span class="cov0" title="0">{
+                first = string(tokens[1])
+        }</span>
+        <span class="cov0" title="0">switch </span>{
+        case ArgName(first) != HelpArg:<span class="cov0" title="0">
+                panicf("Help.cmdForHelp() called when 'help' is not the top level command.")</span>
+
+        case len(tokens) &lt;= 2:<span class="cov0" title="0">
+                // We have no command, or just a 'help' command (though the former should never happen.)
+                cmd = RootCmd
+                // Make sure tokens is just the executable file name.
+                tokens = tokens[:1]</span>
+
+        default:<span class="cov0" title="0">
+                // Save the executable filepath
+                exe := tokens[0]
+                // Omit executable file name (tokens[0]) and the "help" command (tokens[1]).
+                tokens = tokens[2:]
+                // Convert to a string for command lookup via CommandByName
+                name = tokens.Join(" ")
+                // Get command for help
+                cmd, _ = CommandByName(RootCmd, name)
+                // Rebuild tokens for the command, so we can get help for that command.
+                tokens = append(Tokens{exe}, tokens...)</span>
+        }
+        <span class="cov0" title="0">return cmd, tokens</span>
+}
+
+func (h Help) helpCmdHelp() string <span class="cov0" title="0">{
+        var err error
+
+        cmd, tokens := h.cmdForHelp()
+        if cmd == nil </span><span class="cov0" title="0">{
+                // If we do not have a command, or it is invalid, then note the error.
+                err = ErrCommandNotValid.Args("command", tokens[1:].Join(" "))
+                // Use the RootCmd for spoofing GetUsage().
+                cmd = RootCmd
+        }</span>
+        // Set command and tokens to spoof GetUsage() into providing help for that
+        <span class="cov0" title="0">return h.withCommand(cmd).
+                withTokens(tokens).
+                GetUsage(err)</span>
+}
+
+func (h Help) rootCmdHelp(err error) string <span class="cov0" title="0">{
+        var sb = strings.Builder{}
+        sb.WriteString(h.usageHeader(err))
+        sb.WriteString(h.command().Help())
+        sb.WriteString(h.globalOptionsHelp(HelpOpts{
+                indent: strings.Repeat(Indent, 2),
+        }))
+        return sb.String()
+}</span>
+
+func (h Help) branchCmdHelp(err error) string <span class="cov0" title="0">{
+        var sb = strings.Builder{}
+        cmd := h.command()
+        if errors.Is(err, ErrNoExecFuncFound) </span><span class="cov0" title="0">{
+                err = fmt.Errorf("there is no '%s' command, but there are these commands", cmd.Name)
+        }</span>
+        <span class="cov0" title="0">sb.WriteString(h.usageHeader(err))
+        sb.WriteString(cmd.Help())
+        sb.WriteString(h.globalOptionsHelp(HelpOpts{
+                indent: strings.Repeat(Indent, 2),
+        }))
+        return sb.String()</span>
+}
+
+func (h Help) leafCmdHelp(err error) string <span class="cov0" title="0">{
+        var sb = strings.Builder{}
+        indent := strings.Repeat(Indent, 4)
+        sb.WriteString(h.usageHeader(err))
+        cmd := h.command()
+        sb.WriteString(cmd.SignatureHelp())
+        sb.WriteString(leafItemsHelp(cmd.Flags, HelpOpts{
+                indent:         indent,
+                label:          "Options",
+                includeDefault: true,
+        }))
+        sb.WriteString(leafItemsHelp(cmd.Args, HelpOpts{
+                indent: indent,
+                label:  "Args",
+                width:  len(Indent) + len("Default"),
+        }))
+        sb.WriteString(h.globalOptionsHelp(HelpOpts{
+                indent: indent,
+        }))
+        return sb.String()
+}</span>
+
+func (h Help) globalOptionsHelp(opts HelpOpts) string <span class="cov0" title="0">{
+        opts.label = "Global Options"
+        return leafItemsHelp(RootCmd.Flags, opts)
+}</span>
+
+func (h Help) numSubCommands() int <span class="cov0" title="0">{
+        return len(h.subCommands())
+}</span>
+
+func (h Help) subCommands() CommandMap <span class="cov0" title="0">{
+        return h.invoker.SubCommands()
+}</span>
+
+func (h Help) isRootCommand() bool <span class="cov0" title="0">{
+        return h.command() == RootCmd
+}</span>
+
+func (h Help) AppName() string <span class="cov0" title="0">{
+        return h.invoker.AppName
+}</span>
+
+func (h Help) usageHeader(err error) string <span class="cov0" title="0">{
+        var sb = strings.Builder{}
+        if err == nil </span><span class="cov0" title="0">{
+                sb.WriteString("\n")
+        }</span> else<span class="cov0" title="0"> {
+                msg := lib.UpperFirst(err.Error())
+                sb.WriteString(fmt.Sprintf("\nERROR: %s:\n\n", msg))
+        }</span>
+        <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%sUsage: %s [&lt;options&gt;] &lt;command&gt; [&lt;args&gt;]\n\n", Indent, h.AppName()))
+        if h.numSubCommands() &gt; 0 </span><span class="cov0" title="0">{
+                sb.WriteString(fmt.Sprintf("%sCommands:\n\n", Indent))
+        }</span> else<span class="cov0" title="0"> {
+                sb.WriteString(fmt.Sprintf("%sCommand:\n\n", Indent))
+        }</span>
+        <span class="cov0" title="0">return sb.String()</span>
+}
+
+func (h Help) commandType(err error) (ct CommandType) <span class="cov0" title="0">{
+        if errors.Is(err, ErrHelpSentinel) </span><span class="cov0" title="0">{
+                ct = HelpCommand
+                goto end</span>
+        }
+        <span class="cov0" title="0">if h.isRootCommand() </span><span class="cov0" title="0">{
+                ct = RootCommand
+                goto end</span>
+        }
+        <span class="cov0" title="0">if h.numSubCommands() == 0 </span><span class="cov0" title="0">{
+                ct = LeafCommand
+                goto end</span>
+        }
+        <span class="cov0" title="0">ct = BranchCommand
+</span>end:
+        <span class="cov0" title="0">return ct</span>
+}
+
+type items interface {
+        DisplayWidth(int) int
+        Len() int
+        Helpers() []helper
+}
+
+type HelpOpts struct {
+        label          string
+        indent         string
+        width          int
+        signature      string
+        includeDefault bool
+}
+type helper interface {
+        Help(HelpOpts) string
+}
+
+func leafItemsHelp(items items, opts HelpOpts) (help string) <span class="cov0" title="0">{
+        opts.width = items.DisplayWidth(opts.width)
+        if items.Len() &gt; 0 </span><span class="cov0" title="0">{
+                help += fmt.Sprintf("\n%s%s:\n\n", opts.indent, opts.label)
+                for _, helper := range items.Helpers() </span><span class="cov0" title="0">{
+                        help += helper.Help(opts)
+                }</span>
+        }
+        <span class="cov0" title="0">return help</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package cli
+
+import (
+        "fmt"
+        "io"
+        "net/http"
+        "os"
+        "path/filepath"
+)
+
+// StderrWriter is the writer used to direct output to StdErr, but can be set to
+// a bytes.Buffer to capture output during tests.
+var StdoutWriter io.Writer = os.Stderr
+var StderrWriter io.Writer = os.Stderr
+
+func panicf(msg string, args ...any) <span class="cov8" title="1">{
+        panic(fmt.Sprintf(msg, args...))</span>
+}
+
+func StdOut(msg string, args ...any) <span class="cov0" title="0">{
+        _, _ = fmt.Fprintf(StdoutWriter, msg, args...)
+}</span>
+
+func StdErr(msg string, args ...any) <span class="cov0" title="0">{
+        _, _ = fmt.Fprintf(StderrWriter, msg, args...)
+}</span>
+
+func CheckURL(url string) (err error) <span class="cov0" title="0">{
+        var resp *http.Response
+        var status int
+
+        resp, err = http.Get(url)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">defer Close(resp.Body, WarnOnError) // Make sure to close the response body.
+
+        status = resp.StatusCode
+        if status &lt; 200 || status &gt; 299 </span><span class="cov0" title="0">{
+                err = fmt.Errorf("received HTTP status code %d from %s", status, url)
+                goto end</span>
+        }
+end:
+        <span class="cov0" title="0">return err</span>
+}
+
+func Close(c io.Closer, f func(err error)) <span class="cov0" title="0">{
+        f(c.Close())
+}</span>
+
+func WarnOnError(err error) <span class="cov0" title="0">{
+        if err != nil </span><span class="cov0" title="0">{
+                _, _ = fmt.Fprintln(os.Stderr, err.Error())
+        }</span>
+}
+
+func ExecutableFilepath(name string) string <span class="cov0" title="0">{
+        dir, err := os.Getwd()
+        if err != nil </span><span class="cov0" title="0">{
+                panic("Cannot access current directory")</span>
+        }
+        <span class="cov0" title="0">return filepath.Join(dir, "bin", name)</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package cli
+
+import (
+        "reflect"
+        "strconv"
+)
+
+type Value struct {
+        Type   reflect.Kind
+        string string
+        int    int
+}
+
+func NewValue(t reflect.Kind, value any) (v *Value) <span class="cov8" title="1">{
+        v = &amp;Value{Type: t}
+        switch t </span>{
+        case reflect.String:<span class="cov8" title="1">
+                v.string = v.asString(value)</span>
+        case reflect.Int:<span class="cov0" title="0">
+                v.int = v.asInt(value)</span>
+        default:<span class="cov0" title="0">
+                v.unsupportedType()</span>
+        }
+        <span class="cov8" title="1">return v</span>
+}
+
+func (v Value) IsZero() (zero bool) <span class="cov8" title="1">{
+        switch v.Type </span>{
+        case reflect.String:<span class="cov8" title="1">
+                zero = v.string == ""</span>
+        case reflect.Int:<span class="cov0" title="0">
+                zero = v.int == 0</span>
+        case reflect.Invalid:<span class="cov0" title="0">
+                zero = true</span>
+        default:<span class="cov0" title="0">
+                v.unsupportedType()</span>
+        }
+        <span class="cov8" title="1">return zero</span>
+}
+
+func (v Value) asString(value any) (s string) <span class="cov8" title="1">{
+        switch t := value.(type) </span>{
+        case Token:<span class="cov0" title="0">
+                s = string(t)</span>
+        case string:<span class="cov0" title="0">
+                s = t</span>
+        case int:<span class="cov0" title="0">
+                s = strconv.Itoa(t)</span>
+        case nil:<span class="cov8" title="1">
+                s = ""</span>
+        default:<span class="cov0" title="0">
+                panicf("AsString does not (yet?) support type '%T'", value)</span>
+        }
+        <span class="cov8" title="1">return s</span>
+}
+func (v Value) asInt(value any) (n int) <span class="cov0" title="0">{
+        switch t := value.(type) </span>{
+        case Token:<span class="cov0" title="0">
+                n, _ = strconv.Atoi(string(t))</span>
+        case string:<span class="cov0" title="0">
+                n, _ = strconv.Atoi(t)</span>
+        case int:<span class="cov0" title="0">
+                n = t</span>
+        case nil:<span class="cov0" title="0">
+                n = 0</span>
+        default:<span class="cov0" title="0">
+                panicf("AsString does not (yet?) support type '%T'", value)</span>
+        }
+        <span class="cov0" title="0">return n</span>
+}
+
+func (v Value) Int() int <span class="cov0" title="0">{
+        switch v.Type </span>{
+        case reflect.Int:<span class="cov0" title="0">
+                return v.int</span>
+        default:<span class="cov0" title="0">
+                v.unsupportedType()</span>
+        }
+        <span class="cov0" title="0">return 0</span>
+}
+
+func (v Value) String() string <span class="cov0" title="0">{
+        switch v.Type </span>{
+        case reflect.String:<span class="cov0" title="0">
+                return v.string</span>
+        case reflect.Int:<span class="cov0" title="0">
+                return strconv.Itoa(v.int)</span>
+        default:<span class="cov0" title="0">
+                v.unsupportedType()</span>
+        }
+        <span class="cov0" title="0">return ""</span>
+}
+
+func (v Value) unsupportedType() <span class="cov0" title="0">{
+        panicf("Value does not (yet?) support type '%s'", v.Type)
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package parser
+
+type Codebase struct {
+        Id         int64
+        Project    string
+        VersionTag string
+}
+
+func NewCodebase(project, tag string) *Codebase <span class="cov0" title="0">{
+        return &amp;Codebase{
+                Project:    project,
+                VersionTag: tag,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package parser
+
+import (
+        "go/ast"
+        "go/types"
+)
+
+type FieldMap map[string]*Field
+type Field struct {
+        Name   string
+        Type   string
+        GoFile *GoFile
+        field  *ast.Field
+}
+
+func NewField(name string, field *ast.Field, file *GoFile) *Field <span class="cov0" title="0">{
+        return &amp;Field{
+                Name:   name,
+                Type:   types.ExprString(field.Type),
+                GoFile: file,
+                field:  field,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package parser
+
+import (
+        "go/ast"
+        "go/types"
+)
+
+type Functions []*Function
+
+type Function struct {
+        Name       string
+        Receiver   *Variable
+        Parameters Variables
+        Results    Variables
+}
+
+func NewFunction(name string, receiver *Variable, fd *ast.FuncDecl) *Function <span class="cov0" title="0">{
+        f := &amp;Function{
+                Name:       name,
+                Receiver:   receiver,
+                Parameters: make(Variables, 0),
+                Results:    make(Variables, 0),
+        }
+        f.collectVars(fd.Type)
+        return f
+}</span>
+
+func (f *Function) collectFields(list *ast.FieldList) (vars Variables) <span class="cov0" title="0">{
+        var typeName string
+
+        if list == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if list.List == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">vars = make(Variables, len(list.List))
+        if len(list.List) == 0 </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">for i, fld := range list.List </span><span class="cov0" title="0">{
+                if fld.Type != nil </span><span class="cov0" title="0">{
+                        typeName = types.ExprString(fld.Type)
+                }</span>
+                <span class="cov0" title="0">if fld.Names == nil </span><span class="cov0" title="0">{
+                        vars[i] = NewVariable(typeName, "")
+                        continue</span>
+                }
+                <span class="cov0" title="0">for _, ident := range fld.Names </span><span class="cov0" title="0">{
+                        vars[i] = NewVariable(typeName, ident.Name)
+                }</span>
+        }
+end:
+        <span class="cov0" title="0">if vars == nil </span><span class="cov0" title="0">{
+                vars = make(Variables, 0)
+        }</span>
+        <span class="cov0" title="0">return vars</span>
+}
+
+func (f *Function) collectVars(ft *ast.FuncType) <span class="cov0" title="0">{
+        f.Parameters = f.collectFields(ft.Params)
+        f.Results = f.collectFields(ft.Results)
+}</span>
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package parser
+
+import (
+        "bufio"
+        "go/ast"
+        "os"
+        "regexp"
+
+        "github.com/mikeschinkel/gerardus/paths"
+        "github.com/mikeschinkel/gerardus/scanner"
+)
+
+type GoFile struct {
+        scanner.File
+        Package   *Package
+        ImportMap ImportMap
+        Functions Functions
+        //Types      _archive.Types
+        References  map[string]struct{}
+        ast         *ast.File
+        debugString string
+}
+
+func NewGoFile(file scanner.File, pkgPath string) *GoFile <span class="cov0" title="0">{
+        return &amp;GoFile{
+                File:        file,
+                debugString: file.RelPath(),
+                Package:     NewFlyweightPackage(pkgPath),
+                References:  make(map[string]struct{}),
+        }
+}</span>
+
+func (gf *GoFile) AST() *ast.File <span class="cov0" title="0">{
+        return gf.ast
+}</span>
+
+func (gf *GoFile) String() string <span class="cov0" title="0">{
+        return gf.File.RelPath()
+}</span>
+
+func (gf *GoFile) AddReference(ref string) <span class="cov0" title="0">{
+        gf.References[ref] = struct{}{}
+}</span>
+
+//func (gf *GoFile) ReduceImports() {
+//        if len(gf.Types) == 0 {
+//                gf.ImportMap = make(gerardus.ImportMap)
+//                return
+//        }
+//        for i, imp := range gf.ImportMap {
+//                _, ok := gf.References[imp.Package.Name()]
+//                if ok {
+//                        continue
+//                }
+//                delete(gf.ImportMap, i)
+//        }
+//}
+
+func (gf *GoFile) PackageImportPath() string <span class="cov0" title="0">{
+        return gf.Package.ImportPath
+}</span>
+
+func (gf *GoFile) PackageName() string <span class="cov0" title="0">{
+        return gf.Package.Name()
+}</span>
+
+//func (gf *GoFile) HasTypes() bool {
+//        return len(gf.Types) &gt; 0
+//}
+
+func (gf *GoFile) HasFunctions() bool <span class="cov0" title="0">{
+        return len(gf.Functions) &gt; 0
+}</span>
+
+var matchPackage = regexp.MustCompile(`^\s*package\s+(.+)\s*$`)
+
+func loadPackageName(file scanner.File) (name string, err error) <span class="cov0" title="0">{
+        var exists bool
+        var scnr *bufio.Scanner
+        var fh *os.File
+        var match []string
+
+        exists, err = paths.FileExists(file.Fullpath())
+        if err != nil </span><span class="cov0" title="0">{
+                panicf("Checking file existence caused an error: '%s'; %s",
+                        file.Fullpath(),
+                        err.Error(),
+                )
+        }</span>
+        <span class="cov0" title="0">if !exists </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">fh, err = os.Open(file.Fullpath())
+        if err != nil </span><span class="cov0" title="0">{
+                panicf("Cannot read file: '%s'; %s", file.Fullpath(), err.Error())
+        }</span>
+        <span class="cov0" title="0">defer Close(fh, WarnOnError)
+
+        scnr = bufio.NewScanner(fh)
+        for scnr.Scan() </span><span class="cov0" title="0">{
+                line := scnr.Text()
+                // Use regex to match the line
+                match = matchPackage.FindStringSubmatch(line)
+                if match != nil </span><span class="cov0" title="0">{
+                        name = match[1]
+                        break</span>
+                }
+        }
+        <span class="cov0" title="0">err = scnr.Err()
+</span>end:
+        <span class="cov0" title="0">return name, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package parser
+
+import (
+        "sort"
+)
+
+type Imports []*Import
+type ImportMap map[string]*Import
+type Import struct {
+        Package *Package
+        Alias   string
+}
+
+func NewImport(pkg *Package, alias string) *Import <span class="cov0" title="0">{
+        return &amp;Import{
+                Package: pkg,
+                Alias:   alias,
+        }
+}</span>
+
+func (ii ImportMap) Sorted() Imports <span class="cov0" title="0">{
+        var sorted = make(Imports, len(ii))
+        var n int
+        if len(ii) == 0 </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">for _, i := range ii </span><span class="cov0" title="0">{
+                sorted[n] = i
+                n++
+        }</span>
+        <span class="cov0" title="0">sort.SliceStable(sorted, func(i, j int) bool </span><span class="cov0" title="0">{
+                return sorted[i].Package.ImportPath &lt; sorted[j].Package.ImportPath
+        }</span>)
+end:
+        <span class="cov0" title="0">return sorted</span>
+
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package parser
+
+import (
+        "go/ast"
+        "go/types"
+)
+
+type MethodMap map[string]*Method
+type Method struct {
+        Name    string
+        GoFile  *GoFile
+        field   *ast.Field
+        params  Variables
+        results Variables
+}
+
+func NewMethod(name string, field *ast.Field, file *GoFile) *Method <span class="cov0" title="0">{
+        m := &amp;Method{
+                Name:    name,
+                GoFile:  file,
+                field:   field,
+                params:  make(Variables, 0),
+                results: make(Variables, 0),
+        }
+        m.collectResults()
+        m.collectParams()
+        return m
+}</span>
+
+type fieldListFunc func(*ast.FuncType) *ast.FieldList
+
+func (m *Method) collectParams() <span class="cov0" title="0">{
+        m.params = m.getVars(m.params, func(ft *ast.FuncType) *ast.FieldList </span><span class="cov0" title="0">{
+                return ft.Params
+        }</span>)
+}
+func (m *Method) collectResults() <span class="cov0" title="0">{
+        m.results = m.getVars(m.results, func(ft *ast.FuncType) *ast.FieldList </span><span class="cov0" title="0">{
+                return ft.Results
+        }</span>)
+}
+
+func (m *Method) IsEmbed() bool <span class="cov0" title="0">{
+        return IsSelectorExpr(m.field.Type)
+}</span>
+
+func (m *Method) IsPrivate() (private bool) <span class="cov0" title="0">{
+        switch t := m.field.Type.(type) </span>{
+        case *ast.FuncType:<span class="cov0" title="0">
+                private = !isPublicName(m.field.Names[0].Name)</span>
+        case *ast.SelectorExpr:<span class="cov0" title="0">
+                private = !isPublicName(t.Sel.Name)</span>
+        default:<span class="cov0" title="0">
+                panicf("Is this method private or not? %v", m)</span>
+        }
+        <span class="cov0" title="0">return private</span>
+}
+
+func (m *Method) getVars(varMap Variables, listFunc fieldListFunc) (vm Variables) <span class="cov0" title="0">{
+        var funcType *ast.FuncType
+        var list []*ast.Field
+        var ok bool
+        var lister *ast.FieldList
+
+        vm = make(Variables, 0)
+        if varMap == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">funcType, ok = m.field.Type.(*ast.FuncType)
+        if !ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">lister = listFunc(funcType)
+        if lister == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">list = lister.List
+        if list == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">vm = make(Variables, len(list))
+        for i, field := range list </span><span class="cov0" title="0">{
+                vm[i] = &amp;Variable{
+                        Type: types.ExprString(field.Type),
+                }
+        }</span>
+end:
+        <span class="cov0" title="0">return vm</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package parser
+
+import (
+        "fmt"
+        "path/filepath"
+        "strings"
+
+        "github.com/mikeschinkel/gerardus/collector"
+        "github.com/mikeschinkel/gerardus/scanner"
+        "golang.org/x/mod/modfile"
+        "golang.org/x/mod/module"
+)
+
+var _ collector.CodeFacet = (*ModFile)(nil)
+
+type ModFile struct {
+        scanner.File
+        Content     []byte
+        modFile     *modfile.File
+        ModuleGraph *ModuleGraph
+        rootDir     string
+        debugString string
+}
+
+// Name returns the module name as defined in go.mod by the `module` statement
+func (mf ModFile) Name() string <span class="cov0" title="0">{
+        return mf.modFile.Module.Mod.Path
+}</span>
+
+// UniqueID returns a unique ID string that incorporates a version, if non-zero.
+func (mf ModFile) UniqueID() (uId string) <span class="cov0" title="0">{
+        return mf.modFile.Module.Mod.String()
+}</span>
+
+// PathVersion returns the module.Version stored in mf.modFile.ModuleArgs.Mod,
+// however, we replace the .Path value with mf.Fullpath().
+func (mf ModFile) PathVersion() module.Version <span class="cov0" title="0">{
+        mv := mf.modFile.Module.Mod
+        mv.Path = filepath.Dir(mf.Fullpath())
+        if len(mv.Version) == 0 </span><span class="cov0" title="0">{
+                mv.Version = "."
+        }</span>
+        <span class="cov0" title="0">return mv</span>
+}
+
+// GoVersion returns the Go version set in this module
+func (mf ModFile) GoVersion() string <span class="cov0" title="0">{
+        return mf.modFile.Go.Version
+}</span>
+
+func (mf *ModFile) SetModFile(f *modfile.File) <span class="cov0" title="0">{
+        mf.modFile = f
+        mf.debugString = mf.String()
+}</span>
+
+func (mf *ModFile) ModFile() *modfile.File <span class="cov0" title="0">{
+        return mf.modFile
+}</span>
+
+// Require returns the version of the module as defined in go.mod by the `module` statement
+func (mf ModFile) Require() []*modfile.Require <span class="cov0" title="0">{
+        return mf.modFile.Require
+}</span>
+
+// Version returns the version of the module as defined in go.mod by the `module` statement
+func (mf ModFile) Version() (v string) <span class="cov0" title="0">{
+        if len(mf.modFile.Module.Mod.Version) == 0 </span><span class="cov0" title="0">{
+                v = "."
+                goto end</span>
+        }
+        <span class="cov0" title="0">v = mf.modFile.Module.Mod.Version
+</span>end:
+        <span class="cov0" title="0">return v</span>
+}
+
+func NewModFile(file scanner.File, content []byte, mg *ModuleGraph, rootDir string) *ModFile <span class="cov0" title="0">{
+        return &amp;ModFile{
+                File:        file,
+                Content:     content,
+                ModuleGraph: mg,
+                rootDir:     rootDir,
+        }
+}</span>
+
+func (mf *ModFile) ImportPath() (s string) <span class="cov0" title="0">{
+        d, found := mf.File.RelDir(filepath.Dir(mf.rootDir))
+        if !found </span><span class="cov0" title="0">{
+                panicf("Unexpected pattern: go.mod's dir %s not equal to, or a parent of source dir %s.",
+                        mf.File.SourceDir(),
+                        mf.rootDir,
+                )
+        }</span>
+        <span class="cov0" title="0">return d</span>
+}
+
+// Modules returns a slice of Mod where the first element is the module and the
+// rest are its required dependencies. m.modFile, hence the name.
+func (mf *ModFile) Modules() []*Module <span class="cov0" title="0">{
+        modFile := mf.modFile
+        modules := make([]*Module, 0, len(modFile.Require)+1)
+        oops := func(ip string) </span><span class="cov0" title="0">{
+                panicf("Unexpected: module file import path '%s' not found in module graph's module map.", ip)
+        }</span>
+        <span class="cov0" title="0">mm := mf.ModuleGraph.ModuleMap
+        mv, ok := mm[mf.ImportPath()]
+        if !ok </span><span class="cov0" title="0">{
+                oops(mf.ImportPath())
+        }</span>
+        <span class="cov0" title="0">modules = append(modules, mv.Module)
+        for _, r := range modFile.Require </span><span class="cov0" title="0">{
+                mv, ok = mm[r.Mod.Path]
+                if !ok </span><span class="cov0" title="0">{
+                        oops(r.Mod.Path)
+                }</span>
+                <span class="cov0" title="0">m := mf.ModuleGraph.DispenseModule(r.Mod.Path, mf.SourceDir())
+                if m == nil </span><span class="cov0" title="0">{
+                        oops(fmt.Sprintf("%s [%s]",
+                                r.Mod.Path,
+                                mf.SourceDir(),
+                        ))
+                }</span>
+                <span class="cov0" title="0">modules = append(modules, m)</span>
+        }
+        <span class="cov0" title="0">return modules</span>
+
+}
+func derivePackageType(mv module.Version) (pt PackageType) <span class="cov0" title="0">{
+        switch </span>{
+        case strings.HasPrefix(mv.Version, "v0.0.0-"):<span class="cov0" title="0">
+                pt = LocalPackage</span>
+        case mv.Version == ".":<span class="cov0" title="0">
+                pt = LocalPackage</span>
+        case strings.Contains(mv.Path, "."):<span class="cov0" title="0">
+                pt = ExternalPackage</span>
+        default:<span class="cov0" title="0">
+                pt = StdLibPackage</span>
+        }
+        <span class="cov0" title="0">return pt</span>
+}
+
+// CodeFacet simply marks ModFile as implementing collector.CodeFacet
+func (ModFile) CodeFacet() {<span class="cov0" title="0">}</span>
+
+// String returns a string representation of ModFile for debugging and error messages.
+func (mf ModFile) String() string <span class="cov0" title="0">{
+        modFile := mf.modFile
+        return fmt.Sprintf("[go%s] %s",
+                modFile.Go.Version,
+                modFile.Module.Mod.String(),
+        )
+}</span>
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package parser
+
+import (
+        "fmt"
+        "log/slog"
+        "net/http"
+        "path/filepath"
+        "strings"
+)
+
+type GoMod struct {
+        Version string
+        Path    string
+        Tag     string
+}
+type Module struct {
+        *Package
+        *GoMod
+        Parent      *Module
+        Module      *Module
+        ModuleGraph *ModuleGraph
+        pathMap     PathMap
+        debugString string
+}
+
+type ModuleArgs struct {
+        ModuleGraph *ModuleGraph
+        Parent      *Module
+        Module      *Module
+        Name        string
+        PackageDir  string
+        Version     string
+        Path        string
+        GoVersion   string
+        PackageType PackageType
+}
+
+func newModule(args *ModuleArgs) *Module <span class="cov8" title="1">{
+        var gm *GoMod
+        var err error
+
+        print()
+        if args.PackageDir == "" </span><span class="cov8" title="1">{
+                args.PackageDir = filepath.Dir(args.Path)
+        }</span>
+        <span class="cov8" title="1">m := &amp;Module{}
+        pkg := newPackage(&amp;PackageArgs{
+                ImportPath:  args.Name,
+                Directory:   args.PackageDir,
+                Type:        args.PackageType,
+                Version:     args.Version,
+                ModuleGraph: args.ModuleGraph,
+                Module:      m,
+        })
+        if args.Version == "." </span><span class="cov8" title="1">{
+                // Only create this for Go mod that are being loaded.
+                gm = &amp;GoMod{
+                        Version: args.GoVersion,
+                        Path:    args.Path,
+                }
+        }</span> else<span class="cov8" title="1"> {
+                // Go Mods that are dependent on other go mods will reference the source go mod
+                // and will have a long version, e.g. v0.0.0-00010101000000-000000000000, so we
+                // do n\ot need to recreate GoMod as we already have it.
+                gm = args.Parent.GoMod
+        }</span>
+        <span class="cov8" title="1">m.Package = pkg
+        m.GoMod = gm
+        m.ModuleGraph = args.ModuleGraph
+        m.Parent = args.Parent
+        m.pathMap = make(PathMap)
+        m.debugString = fmt.Sprintf("[go%s] %s",
+                args.GoVersion,
+                args.Name,
+        )
+
+        switch pkg.Type </span>{
+        case StdLibPackage:<span class="cov0" title="0">
+                // Sometimes the version names in go.mod don't match the version tags on GitHub
+                // for golang/go repository. So this code tries to fix the version number.
+                err = m.MaybeFixGoVersion()
+                if err != nil </span><span class="cov0" title="0">{
+                        slog.Error("Unable to get package URL for version; likely a programming logic problem",
+                                "version", pkg.VersionName(),
+                                "error", err.Error(),
+                        )
+                }</span>
+                <span class="cov0" title="0">pkg.SetVersion(m.GoMod.Tag)
+                pkg.debugString = pkg.String()</span>
+
+        default:<span class="cov8" title="1">
+                goto end</span>
+        }
+
+end:
+        <span class="cov8" title="1">return m</span>
+}
+
+// GoModDir returns the path to the go.mod file for the module, WITHOUT the suffix "/go.mod".
+func (m *Module) GoModDir() string <span class="cov0" title="0">{
+        return filepath.Dir(m.GoModPath())
+}</span>
+
+// GoModPath returns the path to the go.mod file for the module, WITH the suffix "/go.mod".
+func (m *Module) GoModPath() string <span class="cov8" title="1">{
+        if m.GoMod == nil </span><span class="cov0" title="0">{
+                return "$GOMODPATH"
+        }</span>
+        <span class="cov8" title="1">return m.GoMod.Path</span>
+}
+
+// GoVersion returns Go version as a string
+func (m *Module) GoVersion() (s string) <span class="cov8" title="1">{
+        return m.GoMod.Version
+}</span>
+
+func (m *Module) Name() string <span class="cov8" title="1">{
+        return m.Package.ImportPath
+}</span>
+
+func (m *Module) VersionName() string <span class="cov0" title="0">{
+        return m.Package.PackageVersion.Name
+}</span>
+
+func (m *Module) Version() *PackageVersion <span class="cov8" title="1">{
+        return m.Package.PackageVersion
+}</span>
+
+//// OriginPath returns the composed module path for a package
+//func (m *Module) OriginPath() (path string) {
+//        var mv *ModuleVersions
+//
+//        cacheKey := m.String()
+//        p, ok := m.pathMap[cacheKey]
+//        if ok {
+//                // Previously found and cached
+//                path = p
+//                goto end
+//        }
+//        mv, ok = m.ModuleGraph.ModuleMap[m.Name()]
+//        if !ok {
+//                panicf("Unexpected origin path found for %s: %#v", m.Name(), m)
+//                //path = m.Name
+//                //m.pathMap[cacheKey] = path
+//                //goto end
+//        }
+//        path, ok = mv.PathForVersion(m.VersionName())
+//        if ok {
+//                // Internal dependency, e.g. name of ./go.mod referenced in ./cmd/go.mod
+//                m.pathMap[cacheKey] = path
+//                goto end
+//        }
+//        // Panic since this should only happen is there is a logic bug in the program.
+//        panicf("No origin path found for %s: %#v", m.String(), m)
+//end:
+//        return path
+//}
+
+var goVersionMap = NewSafeMap[string, string]()
+
+// MaybeFixGoVersion checks to see if Go has a GitHub tag matching the version in
+// the go.mod file, or if we need to embellish it. Embellishing it means either
+// adding a ".0" to the end, or removing it. More embellishment may be needed in
+// the future, if the Go team gets sloppier with their tagging.
+func (m *Module) MaybeFixGoVersion() (err error) <span class="cov0" title="0">{
+        var fixedVer string
+        var status int
+        var ok bool
+        var url string
+
+        goVer := m.GoVersion()
+
+        fixedVer, ok = goVersionMap.Load(goVer)
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">url = fmt.Sprintf(goVersionURLFormat, goVer)
+        status, _ = CheckURL(url)
+        if status == http.StatusOK </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        // Because the Go team has been inconsistent in tagging, we have to deal with it here.
+        <span class="cov0" title="0">switch strings.Count(goVer, ".") </span>{
+        case 1:<span class="cov0" title="0">
+                // Add trailing `.0 `and try again, e.g. 1.21 =&gt; 1.21.0
+                fixedVer = goVer + ".0"</span>
+        case 2:<span class="cov0" title="0">
+                // Remove trailing `.0 `and try again, e.g. 1.20.0 =&gt; 1.20
+                fixedVer, ok = strings.CutSuffix(goVer, ".0")
+                if !ok </span><span class="cov0" title="0">{
+                        // Accept that the URL is wrong, but use it with an "invalid" tag
+                        err = fmt.Errorf("version URL is invalid: %s", url)
+                        goto end</span>
+                }
+        }
+        <span class="cov0" title="0">url = fmt.Sprintf(goVersionURLFormat, fixedVer)
+        status, _ = CheckURL(url)
+        switch status </span>{
+        case http.StatusOK:<span class="cov0" title="0">
+                m.GoMod.Tag = fixedVer</span>
+        default:<span class="cov0" title="0">
+                m.GoMod.Tag = "invalid"
+                // Accept that the URL is wrong, but use it with an "invalid" tag
+                err = fmt.Errorf("version URL is invalid: %s", url)
+                goto end</span>
+        }
+end:
+        <span class="cov0" title="0">if !goVersionMap.Has(goVer) </span><span class="cov0" title="0">{
+                goVersionMap.Save(goVer, fixedVer)
+        }</span>
+        <span class="cov0" title="0">return err</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package parser
+
+import (
+        "path/filepath"
+        "sync"
+)
+
+type ModulePackageMap map[string]*ModulePackage
+
+type ModulePackage struct {
+        Module     *Module
+        PackageMap PackageMap
+}
+
+type ModuleGraph struct {
+        ModuleMap
+        pathModuleMap    StringModuleMap
+        pathGoModMap     StringModuleMap
+        pkgGoModMap      StringModuleMap
+        pkgModuleMap     StringModuleMap
+        modulePackageMap ModulePackageMap
+}
+
+func NewModuleGraph() *ModuleGraph <span class="cov8" title="1">{
+        return &amp;ModuleGraph{
+                ModuleMap:        make(ModuleMap),
+                pathModuleMap:    make(StringModuleMap),
+                pathGoModMap:     make(StringModuleMap),
+                pkgGoModMap:      make(StringModuleMap),
+                pkgModuleMap:     make(StringModuleMap),
+                modulePackageMap: make(ModulePackageMap),
+        }
+}</span>
+
+func (mg *ModuleGraph) GetPackageByImportPath(importPath string) (pkg *Package) <span class="cov0" title="0">{
+        if mg == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">pkg = mg.ModuleMap.GetPackageByImportPath(importPath)
+</span>end:
+        <span class="cov0" title="0">return pkg</span>
+}
+
+func (mg *ModuleGraph) AddProjectModule(args *ModuleArgs) *Module <span class="cov8" title="1">{
+        m := mg.addModule(args)
+        mg.ModuleMap[m.Name()].GoMod = true
+        return m
+}</span>
+
+func (mg *ModuleGraph) AddDependentModule(pm *Module, args *ModuleArgs) <span class="cov8" title="1">{
+        args.Parent = pm
+        mg.addModule(args)
+}</span>
+
+var mutex sync.Mutex
+
+func (mg *ModuleGraph) addModule(args *ModuleArgs) (m *Module) <span class="cov8" title="1">{
+        if args.ModuleGraph == nil </span><span class="cov8" title="1">{
+                args.ModuleGraph = mg
+        }</span>
+        <span class="cov8" title="1">m = newModule(args)
+        mutex.Lock()
+        mv, ok := mg.ModuleMap[m.Name()]
+        if !ok </span><span class="cov8" title="1">{
+                mv = NewModuleVersions()
+                mv.Module = m
+                mv.ModPath = m.GoModPath()
+                mg.ModuleMap[m.Name()] = mv
+        }</span>
+        <span class="cov8" title="1">_, ok = mv.VersionMap[mv.ModPath]
+        if !ok </span><span class="cov8" title="1">{
+                mv.VersionMap[mv.ModPath] = m
+        }</span>
+        <span class="cov8" title="1">mutex.Unlock()
+        return m</span>
+}
+
+func (mg *ModuleGraph) DispenseGoModByImportPath(importPath string) (m *Module) <span class="cov0" title="0">{
+        var ok bool
+        var mv *ModuleVersions
+        var tryIP string
+
+        m, ok = mg.pkgGoModMap[importPath]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">tryIP = importPath
+        for </span><span class="cov0" title="0">{
+                mv, ok = mg.ModuleMap[tryIP]
+                if ok </span><span class="cov0" title="0">{
+                        m = mv.Module
+                        if m.Package.Type != GoModPackage </span><span class="cov0" title="0">{
+                                m = nil
+                        }</span>
+                        <span class="cov0" title="0">goto end</span>
+                }
+                <span class="cov0" title="0">if tryIP == "." </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">tryIP = filepath.Dir(tryIP)</span>
+        }
+end:
+        <span class="cov0" title="0">if _, ok = mg.pkgGoModMap[importPath]; !ok </span><span class="cov0" title="0">{
+                mg.pkgGoModMap[importPath] = m
+        }</span>
+        <span class="cov0" title="0">return m</span>
+}
+
+func (mg *ModuleGraph) DispenseModuleByImportPath(importPath string) (m *Module) <span class="cov0" title="0">{
+        var ok bool
+        var tryIP string
+
+        m, ok = mg.pkgModuleMap[importPath]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">tryIP = importPath
+        for </span><span class="cov0" title="0">{
+                mv, ok := mg.ModuleMap[tryIP]
+                if ok </span><span class="cov0" title="0">{
+                        m = mv.Module
+                        goto end</span>
+                }
+                <span class="cov0" title="0">if tryIP == "." </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">tryIP = filepath.Dir(tryIP)</span>
+        }
+end:
+        <span class="cov0" title="0">if _, ok = mg.pkgModuleMap[importPath]; !ok </span><span class="cov0" title="0">{
+                mg.pkgModuleMap[importPath] = m
+        }</span>
+        <span class="cov0" title="0">return m</span>
+}
+
+// GetGoModByExactPath returns a module for a go.mod based upon an exact path
+func (mg *ModuleGraph) GetGoModByExactPath(path string) (gm *Module, found bool) <span class="cov0" title="0">{
+        for _, mv := range mg.ModuleMap </span><span class="cov0" title="0">{
+                if !mv.GoMod </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">if path == mv.ModPath </span><span class="cov0" title="0">{
+                        gm = mv.Module
+                        found = true
+                        goto end</span>
+                }
+        }
+end:
+        <span class="cov0" title="0">return gm, found</span>
+}
+
+// DispenseGoModByPath returns a module for a go.mod based upon a path that has
+// the go.mod's path as a string prefix, e.g.:
+//
+//                        For /foo/go.mod then /foo/bar/baz will return module for /foo/go.mod,
+//           Except if a /foo/bar/go.mod then it will return module for /foo/bar/go.mod,
+//           OTOH will return `nil` for path="github.com/example/project"
+func (mg *ModuleGraph) DispenseGoModByPath(path string) (gm *Module) <span class="cov0" title="0">{
+        var ok bool
+
+        gm, ok = mg.pathGoModMap[path]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">for </span><span class="cov0" title="0">{
+                gm, ok = mg.GetGoModByExactPath(path)
+                if ok </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">if path == "." </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">if path == string(filepath.Separator) </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">path = filepath.Dir(path)</span>
+        }
+end:
+        <span class="cov0" title="0">if _, ok = mg.pathGoModMap[path]; !ok </span><span class="cov0" title="0">{
+                mg.pathGoModMap[path] = gm
+        }</span>
+        <span class="cov0" title="0">return gm</span>
+}
+
+// DispenseModule returns a *Module given a module name and path to source file where imported
+func (mg *ModuleGraph) DispenseModule(name, path string) (m *Module) <span class="cov0" title="0">{
+        var pmv *ModuleVersions
+        var gm *Module
+        var ok bool
+
+        pmv, ok = mg.ModuleMap[name]
+        if !ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">gm = mg.DispenseGoModByPath(path)
+        if gm == nil </span><span class="cov0" title="0">{
+                // ???
+                goto end</span>
+        }
+
+        // Get the version of the module from the correct go.map file
+        <span class="cov0" title="0">m, ok = pmv.VersionMap[gm.GoModPath()]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+end:
+        <span class="cov0" title="0">return m</span>
+}
+
+// DispenseLocalPackage will return a newly instantiated Package of Local or
+// GoMod type, or will return a pointer to one if previously instantiated and
+// stored in mg.modulePackageMap.
+func (mg *ModuleGraph) DispenseLocalPackage(importPath, source string) (pkg *Package) <span class="cov0" title="0">{
+        var gm *Module
+        var mp *ModulePackage
+        var pm PackageMap
+        var pt PackageType
+        var ok bool
+
+        // Look for a module (go.mod) with same importPath,
+        // or with a subdirectory of the import path.
+        gm = mg.DispenseGoModByImportPath(importPath)
+        if gm == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">mp, ok = mg.modulePackageMap[gm.ImportPath]
+        if !ok </span><span class="cov0" title="0">{
+                mg.modulePackageMap[gm.ImportPath] = &amp;ModulePackage{
+                        Module:     gm,
+                        PackageMap: make(PackageMap),
+                }
+        }</span>
+        <span class="cov0" title="0">pm = mp.PackageMap
+        pkg, ok = pm[importPath]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">pt = GoModPackage
+        if gm.ImportPath != importPath </span><span class="cov0" title="0">{
+                // If they are different, it must be a subdirectory
+                pt = LocalPackage
+        }</span>
+
+        // Now create a package based on the above.
+        <span class="cov0" title="0">pkg = newPackage(&amp;PackageArgs{
+                ImportPath: importPath,
+                Type:       pt,
+                Version:    ".",
+                Module:     gm,
+        })
+        // pkg.ModuleGraph = ???
+        pm[importPath] = pkg
+
+</span>end:
+        <span class="cov0" title="0">return pkg</span>
+}
+
+// dispensePackage returns a *Module given a package name (w/o alias) and source file where imported
+func (mg *ModuleGraph) DispensePackage(importPath, source string) (pkg *Package) <span class="cov0" title="0">{
+        var m *Module
+
+        m = mg.DispenseModule(importPath, source)
+        if m != nil </span><span class="cov0" title="0">{
+                pkg = m.Package
+                goto end</span>
+        }
+
+        // Look for a module (go.mod) with same importPath,
+        // or with a subdirectory of the import path.
+        <span class="cov0" title="0">pkg = mg.DispenseLocalPackage(importPath, source)
+        if pkg != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        // Look for any module with same importPath, or
+        // with a subdirectory of the import path.
+        <span class="cov0" title="0">m = mg.DispenseModuleByImportPath(importPath)
+        if m == nil </span><span class="cov0" title="0">{
+                // If m == nil then no module so must be a Go standard library package. The
+                // return value for `pkg` will be `nil`.
+                goto end</span>
+        }
+        <span class="cov0" title="0">switch m.Package.Type </span>{
+        case LocalPackage:<span class="cov0" title="0">
+                print()</span>
+        case ExternalPackage:<span class="cov0" title="0">
+                print()</span>
+        default:<span class="cov0" title="0">
+                panicf("Unexpected package type: %s", m.Package.Type.Name())</span>
+        }
+        <span class="cov0" title="0">print()
+</span>end:
+        <span class="cov0" title="0">return pkg</span>
+}
+
+// DispenseModuleByPath will return the applicable module for the given path.
+func (mg *ModuleGraph) DispenseModuleByPath(path string) (m *Module) <span class="cov0" title="0">{
+        var ok bool
+
+        m, ok = mg.pathModuleMap[path]
+        if ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if path == "." </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if path == string(filepath.Separator) </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">for _, mv := range mg.ModuleMap </span><span class="cov0" title="0">{
+                m, ok = mv.VersionMap[path]
+                if ok </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+        }
+        <span class="cov0" title="0">m = mg.DispenseModuleByPath(filepath.Dir(path))
+</span>end:
+        <span class="cov0" title="0">if _, ok = mg.pathModuleMap[path]; !ok </span><span class="cov0" title="0">{
+                mg.pathModuleMap[path] = m
+        }</span>
+        <span class="cov0" title="0">return m</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package parser
+
+type ModuleMap map[string]*ModuleVersions
+
+func (mm ModuleMap) ImportPaths() (ips []string) <span class="cov0" title="0">{
+        ips = make([]string, 0, len(mm))
+        for ip := range mm </span><span class="cov0" title="0">{
+                ips = append(ips, ip)
+        }</span>
+        <span class="cov0" title="0">return ips</span>
+}
+
+func (mm ModuleMap) GetPackageByImportPath(importPath string) (pkg *Package) <span class="cov0" title="0">{
+        var mv *ModuleVersions
+        var ok bool
+
+        if mm == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">mv, ok = mm[importPath]
+        if !ok </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        // TODO: Can we share rather than clone the objects?
+        // Clone, except maintain pointers for Module and ModuleGraph.
+        <span class="cov0" title="0">pkg = mv.Module.Package.PartialClone()
+</span>end:
+        <span class="cov0" title="0">return pkg</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package parser
+
+type ModuleVersions struct {
+        VersionMap VersionMap
+        Module     *Module
+        ModPath    string
+        GoMod      bool
+}
+
+func NewModuleVersions() *ModuleVersions <span class="cov8" title="1">{
+        return &amp;ModuleVersions{
+                VersionMap: make(VersionMap),
+        }
+}</span>
+
+//// PathForVersion returns path for version given a VersionMap.
+//func (mv *ModuleVersions) PathForVersion(ver string) (path string, found bool) {
+//        for _, m := range mv.VersionMap {
+//                if m.VersionName() != ver {
+//                        continue
+//                }
+//                if m.VersionName() == "." {
+//                        path = m.Name()
+//                        found = true
+//                        goto end
+//                }
+//                path = m.String()
+//                found = true
+//                goto end
+//        }
+//end:
+//        return path, found
+//}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package parser
+
+import (
+        "fmt"
+        "path/filepath"
+        "strings"
+)
+
+// Package holds the name used early in the pipeline; during parsing
+type Package struct {
+        *PackageDetails
+        ImportPath  string
+        debugString string
+}
+
+// PackageDetails holds values used later in the pipeline
+type PackageDetails struct {
+        PackageVersion *PackageVersion
+        Module         *Module
+        ModuleGraph    *ModuleGraph
+
+        // Directory contains the full path to the package's directory
+        // TODO: Change this to relative path when all paths are changed to relative
+        Directory *string
+        Type      PackageType
+}
+
+type PackageArgs struct {
+        ModuleGraph *ModuleGraph
+        Module      *Module
+        ImportPath  string
+        Directory   string
+        Type        PackageType
+        Version     string
+}
+
+func NewFlyweightPackage(importPath string) *Package <span class="cov0" title="0">{
+        return &amp;Package{
+                ImportPath: importPath,
+        }
+}</span>
+
+func newPackage(args *PackageArgs) *Package <span class="cov8" title="1">{
+        var pkg *Package
+        var dir string
+
+        print()
+
+        pkg = &amp;Package{
+                ImportPath: args.ImportPath,
+                PackageDetails: &amp;PackageDetails{
+                        Type:        args.Type,
+                        Module:      args.Module,
+                        ModuleGraph: args.ModuleGraph,
+                        PackageVersion: NewPackageVersion(&amp;VersionArgs{
+                                Name: args.Version,
+                        }),
+                },
+        }
+        if pkg.Type == InvalidPackage </span><span class="cov8" title="1">{
+                switch </span>{
+                case strings.Contains(args.ImportPath, "."):<span class="cov8" title="1">
+                        pkg.Type = ExternalPackage</span>
+
+                case pkg.VersionName() == ".":<span class="cov0" title="0">
+                        pkg.Type = LocalPackage</span>
+
+                default:<span class="cov8" title="1">
+                        pkg.Type = StdLibPackage</span>
+                }
+        }
+
+        <span class="cov8" title="1">if args.Directory != "" </span><span class="cov8" title="1">{
+                switch pkg.Type </span>{
+                case GoModPackage, LocalPackage:<span class="cov8" title="1">
+                        dir = args.Directory
+                        pkg.Directory = &amp;dir</span>
+                }
+        }
+        <span class="cov8" title="1">pkg.debugString = pkg.String()
+        pkg.PackageVersion.Package = pkg
+
+        return pkg</span>
+}
+
+// PartialClone returns a cloned version of Package completely disconnected from
+// any pointers, EXCEPT for maintaining Module and ModuleGraph as pointers.
+func (p Package) PartialClone() (pkg *Package) <span class="cov8" title="1">{
+        clone := p
+        pd := *p.PackageDetails
+        pv := *p.PackageDetails.PackageVersion
+        pkg = &amp;Package{
+                ImportPath:     p.ImportPath,
+                PackageDetails: &amp;pd,
+        }
+        p.PackageVersion = &amp;pv
+        p.PackageVersion.Package = &amp;clone
+        p.debugString = p.String()
+        return pkg
+}</span>
+
+// StdLibSourceURL returns the source URL for a Go package.
+// Adds a fragment #invalid-version if URL resolution failed.
+func (p Package) StdLibSourceURL() (url string) <span class="cov8" title="1">{
+        svURL := p.PackageVersion.StdLibSourceURL()
+        url, _, _ = strings.Cut(svURL, "/src/")
+        return url
+}</span>
+
+// ExternalURL returns a URL for an external package. Panics if the package
+// is not external.
+func (p Package) ExternalURL() (url string) <span class="cov8" title="1">{
+        genericURL := func() string </span><span class="cov0" title="0">{
+                // Just do our best
+                url, _, _ = strings.Cut(p.PackageVersion.ExternalURL(), "@")
+                return url + "#uri-only"
+        }</span>
+        <span class="cov8" title="1">host, _, found := strings.Cut(p.ImportPath, "/")
+        if !found </span><span class="cov0" title="0">{
+                url = genericURL()
+                goto end</span>
+        }
+        <span class="cov8" title="1">switch host </span>{
+        case "github.com":<span class="cov8" title="1">
+                url, _, _ = strings.Cut(p.PackageVersion.ExternalURL(), "/tree/")</span>
+        case "golang.org":<span class="cov0" title="0">
+                url, _, _ = strings.Cut(p.PackageVersion.ExternalURL(), "/+/")</span>
+        default:<span class="cov0" title="0">
+                url = genericURL()</span>
+        }
+end:
+        <span class="cov8" title="1">return url</span>
+}
+
+// Source returns a string of its source
+func (p Package) Source() (src string) <span class="cov8" title="1">{
+        if p.PackageDetails == nil </span><span class="cov0" title="0">{
+                src = "unknown"
+                goto end</span>
+        }
+        <span class="cov8" title="1">switch p.Type </span>{
+        case StdLibPackage:<span class="cov8" title="1">
+                src = p.StdLibSourceURL()</span>
+        case GoModPackage, LocalPackage:<span class="cov8" title="1">
+                src = p.LocalSourceDir()</span>
+        case ExternalPackage:<span class="cov8" title="1">
+                src = p.ExternalURL()</span>
+        case InvalidPackage:<span class="cov0" title="0">
+                fallthrough</span>
+        default:<span class="cov0" title="0">
+                panicf("Unexpected invalid package type %d", p.Type)</span>
+        }
+end:
+        <span class="cov8" title="1">return src</span>
+}
+
+func (p Package) LocalSourceDir() (dir string) <span class="cov8" title="1">{
+        if strings.Contains(p.ImportPath, ".") </span><span class="cov8" title="1">{
+                dir = p.ExternalURL()
+                goto end</span>
+        }
+        <span class="cov8" title="1">dir = fmt.Sprintf("%s/%s", filepath.Dir(p.GoModPath()), p.ImportPath)
+</span>end:
+        <span class="cov8" title="1">return dir</span>
+}
+
+func (p Package) VersionName() (s string) <span class="cov8" title="1">{
+        return p.PackageVersion.Name
+}</span>
+
+func (p Package) SetVersion(ver string) <span class="cov0" title="0">{
+        p.PackageVersion.Name = ver
+}</span>
+
+func (p Package) GoModPath() (s string) <span class="cov8" title="1">{
+        if p.Module == nil </span><span class="cov8" title="1">{
+                return "~module_not_set~"
+        }</span>
+        <span class="cov0" title="0">return p.Module.GoModPath()</span>
+}
+
+// Name returns the last segemnt of the name, e.g. `baz` for `foo/bar/baz`.
+func (p Package) Name() (s string) <span class="cov8" title="1">{
+        pos := strings.LastIndexByte(p.ImportPath, '/')
+        if pos == -1 </span><span class="cov8" title="1">{
+                return p.ImportPath
+        }</span>
+        <span class="cov8" title="1">s = p.ImportPath[pos+1:]
+        if strings.HasPrefix(s, "go-") </span><span class="cov8" title="1">{
+                s = s[3:]
+        }</span>
+        <span class="cov8" title="1">return s</span>
+}
+
+// String returns a textual representation of Package for error messages and
+// database fields.
+func (p Package) String() (s string) <span class="cov8" title="1">{
+        var name string
+        s = p.ImportPath
+        if p.PackageDetails == nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov8" title="1">name = p.VersionName()
+        if name == "" </span><span class="cov8" title="1">{
+                goto end</span>
+        }
+        <span class="cov8" title="1">if name == "." </span><span class="cov8" title="1">{
+                goto end</span>
+        }
+        <span class="cov8" title="1">s = fmt.Sprintf("%s@%s", p.ImportPath, name)
+</span>end:
+        <span class="cov8" title="1">return s</span>
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package parser
+
+type PackageMap map[string]*Package
+
+func (pm PackageMap) HasPackage(name string) bool <span class="cov0" title="0">{
+        _, ok := pm[name]
+        return ok
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package parser
+
+import (
+        "fmt"
+)
+
+type PackageType int
+
+const (
+        InvalidPackage  PackageType = 0
+        StdLibPackage   PackageType = 1
+        GoModPackage    PackageType = 2
+        LocalPackage    PackageType = 3
+        ExternalPackage PackageType = 4
+)
+
+func (pt PackageType) ID() int <span class="cov0" title="0">{
+        return int(pt)
+}</span>
+
+func (pt PackageType) Name() string <span class="cov8" title="1">{
+        return PackageName(pt)
+}</span>
+
+var PackageTypes = []PackageType{
+        InvalidPackage,
+        StdLibPackage,
+        GoModPackage,
+        LocalPackage,
+        ExternalPackage,
+}
+
+var PackageTypeMap = map[string]PackageType{}
+
+func PackageName(pkgType PackageType) string <span class="cov8" title="1">{
+        switch pkgType </span>{
+
+        case InvalidPackage:<span class="cov8" title="1">
+                return "Invalid"</span>
+        case StdLibPackage:<span class="cov8" title="1">
+                return "StdLib"</span>
+        case GoModPackage:<span class="cov8" title="1">
+                return "GoMod"</span>
+        case LocalPackage:<span class="cov8" title="1">
+                return "Local"</span>
+        case ExternalPackage:<span class="cov8" title="1">
+                return "External"</span>
+        }
+        <span class="cov0" title="0">return fmt.Sprintf("Unclassified[%d]", pkgType)</span>
+}
+
+func init() <span class="cov8" title="1">{
+        for _, pt := range PackageTypes </span><span class="cov8" title="1">{
+                PackageTypeMap[PackageName(pt)] = pt
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package parser
+
+import (
+        "fmt"
+        "strings"
+
+        . "github.com/mikeschinkel/go-lib"
+)
+
+type PackageVersion struct {
+        Package *Package
+        Name    string
+}
+
+type VersionArgs struct {
+        Package *Package
+        Name    string
+}
+
+func NewPackageVersion(args *VersionArgs) *PackageVersion <span class="cov8" title="1">{
+        return &amp;PackageVersion{
+                Package: args.Package,
+                Name:    args.Name,
+        }
+}</span>
+
+var goPackageURLFormat = "https://github.com/golang/go/tree/go%s/src/%s"
+
+// StdLibSourceURL returns the source URL for a package for the Go version.
+// Adds a fragment #invalid-version if URL resolution failed.
+func (v PackageVersion) StdLibSourceURL() (url string) <span class="cov8" title="1">{
+        if v.Package.Type != StdLibPackage </span><span class="cov0" title="0">{
+                panicf("Unexpected; package type not StdLib: %s", v.Package.Type.Name())
+        }</span>
+        <span class="cov8" title="1">ver := v.Name
+        if ver == "" </span><span class="cov8" title="1">{
+                ver = "$VERSION"
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf(goPackageURLFormat, ver, v.Package.ImportPath)</span>
+}
+
+// ExternalURL returns a URL for an external package at the given version.
+// Panics if the package is not external.
+func (v PackageVersion) ExternalURL() (url string) <span class="cov8" title="1">{
+        if !OneOf(v.Package.Type, ExternalPackage, GoModPackage, LocalPackage) </span><span class="cov0" title="0">{
+                panicf("Unexpected; package type not External, GoMod or Local: %s", v.Package.Type.Name())
+        }</span>
+        <span class="cov8" title="1">genericURL := func() string </span><span class="cov0" title="0">{
+                // Just do our best
+                return fmt.Sprintf("https://%s@%s#uri-only", v.Package.ImportPath, v.Name)
+        }</span>
+        <span class="cov8" title="1">host, after, found := strings.Cut(v.Package.ImportPath, "/")
+        if !found </span><span class="cov0" title="0">{
+                url = genericURL()
+                goto end</span>
+        }
+        <span class="cov8" title="1">if v.Package.Type != ExternalPackage </span><span class="cov8" title="1">{
+                url = fmt.Sprintf("https://%s", v.Package.ImportPath)
+                goto end</span>
+        }
+        <span class="cov8" title="1">switch host </span>{
+        case "github.com":<span class="cov8" title="1">
+                url = fmt.Sprintf("https://%s/tree/%s", v.Package.ImportPath, v.Name)</span>
+        case "golang.org":<span class="cov0" title="0">
+                url = fmt.Sprintf("https://cs.opensource.google/go/%s/+/refs/tags/%s:",
+                        after,
+                        v.Name,
+                )</span>
+        default:<span class="cov0" title="0">
+                url = genericURL()</span>
+        }
+end:
+        <span class="cov8" title="1">return url</span>
+}
+
+// Source returns a string of its source, complete with a version where applicable
+func (v PackageVersion) Source() (src string) <span class="cov8" title="1">{
+        switch v.Package.Type </span>{
+        case StdLibPackage:<span class="cov8" title="1">
+                src = v.StdLibSourceURL()</span>
+        case GoModPackage, LocalPackage:<span class="cov8" title="1">
+                src = v.Package.Source()</span>
+        case ExternalPackage:<span class="cov8" title="1">
+                src = v.ExternalURL()</span>
+        case InvalidPackage:<span class="cov0" title="0">
+                fallthrough</span>
+        default:<span class="cov0" title="0">
+                panicf("Unexpected invalid package type '%s", v.Package.Type.Name())</span>
+        }
+        <span class="cov8" title="1">return src</span>
+}
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package parser
+
+import (
+        "context"
+        "go/ast"
+        "go/parser"
+        "go/token"
+        "log/slog"
+        "os"
+
+        "github.com/mikeschinkel/gerardus/channels"
+        "github.com/mikeschinkel/gerardus/scanner"
+)
+
+type GoFileParser struct {
+        Files       scanner.Files
+        ModuleGraph *ModuleGraph
+        rootDir     string
+}
+
+func NewGoFileParser(mg *ModuleGraph, rootDir string) *GoFileParser <span class="cov0" title="0">{
+        return &amp;GoFileParser{
+                ModuleGraph: mg,
+                rootDir:     rootDir,
+        }
+}</span>
+
+func (p *GoFileParser) ParseChan(ctx context.Context, inFilesChan, outFilesChan chan scanner.File) (err error) <span class="cov0" title="0">{
+        defer close(outFilesChan)
+        return channels.ReadAllFrom(ctx, inFilesChan, func(inFile scanner.File) (err error) </span><span class="cov0" title="0">{
+                var outFile scanner.File
+
+                slog.Info("Parsing file", "file", inFile.RelPath())
+                outFile, err = p.parseFile(ctx, inFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">err = channels.WriteTo(ctx, outFilesChan, outFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+        end:
+                <span class="cov0" title="0">return err</span>
+        })
+}
+
+func (p *GoFileParser) Parse(ctx context.Context, files scanner.Files) (outFiles scanner.Files, err error) <span class="cov0" title="0">{
+        var outFile scanner.File
+        outFiles = make(scanner.Files, len(files))
+        for i, inFile := range files </span><span class="cov0" title="0">{
+                outFile, err = p.parseFile(ctx, inFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        goto end</span>
+                }
+                <span class="cov0" title="0">outFiles[i] = outFile</span> // Release memory
+        }
+end:
+        <span class="cov0" title="0">return outFiles, err</span>
+}
+
+func (p *GoFileParser) parseFile(ctx context.Context, f scanner.File) (_ scanner.File, err error) <span class="cov0" title="0">{
+        switch f.Filename() </span>{
+        case "go.mod":<span class="cov0" title="0">
+                f, err = p.parseModFile(ctx, f)</span>
+        default:<span class="cov0" title="0">
+                f, err = p.parseGoFile(ctx, f)</span>
+        }
+        <span class="cov0" title="0">return f, err</span>
+}
+
+//goland:noinspection GoUnusedParameter
+func (p *GoFileParser) parseModFile(ctx context.Context, file scanner.File) (mf *ModFile, err error) <span class="cov0" title="0">{
+        var content []byte
+        content, err = os.ReadFile(file.Fullpath())
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">mf = NewModFile(file, content, p.ModuleGraph, p.rootDir)
+</span>end:
+        <span class="cov0" title="0">return mf, err</span>
+}
+
+//goland:noinspection GoUnusedParameter
+func (p *GoFileParser) parseGoFile(ctx context.Context, file scanner.File) (gf *GoFile, err error) <span class="cov0" title="0">{
+        var pkgName string
+        var node *ast.File
+
+        pkgName, err = loadPackageName(file)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">if pkgName == "." </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+
+        <span class="cov0" title="0">gf = NewGoFile(file, pkgName)
+
+        node, err = parser.ParseFile(
+                token.NewFileSet(),
+                file.Fullpath(), nil,
+                parser.ParseComments,
+        )
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">gf.ast = node
+</span>end:
+        <span class="cov0" title="0">return gf, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">package parser
+
+type Project struct {
+        Id      int64
+        Name    string
+        RepoURL string
+}
+
+func NewProject(name, repoURL string) *Project <span class="cov0" title="0">{
+        return &amp;Project{
+                Name:    name,
+                RepoURL: repoURL,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package parser
+
+import (
+        "sync"
+)
+
+// See: https://hjr265.me/blog/synchronization-constructs-in-go-standard-library/
+
+// SafeMap is a generic map that uses sync.RWMutex for concurrency-safe access
+type SafeMap[K comparable, V any] struct {
+        sync.RWMutex
+        data map[K]V
+}
+
+// NewSafeMap instantiates a new instance of for SafeMap{KeyType,ValueType], e.g.
+//
+//        myMap := NewSafeMap[int,string]()
+func NewSafeMap[K comparable, V any]() *SafeMap[K, V] <span class="cov8" title="1">{
+        return &amp;SafeMap[K, V]{
+                data: make(map[K]V),
+        }
+}</span>
+
+func (m *SafeMap[K, V]) Has(k K) (ok bool) <span class="cov0" title="0">{
+        m.RWMutex.RLock()
+        _, ok = m.data[k]
+        m.RWMutex.RUnlock()
+        return ok
+}</span>
+
+func (m *SafeMap[K, V]) Load(k K) (v V, ok bool) <span class="cov0" title="0">{
+        m.RWMutex.RLock()
+        v, ok = m.data[k]
+        m.RWMutex.RUnlock()
+        return v, ok
+}</span>
+
+func (m *SafeMap[K, V]) Save(k K, v V) <span class="cov0" title="0">{
+        m.RWMutex.Lock()
+        m.data[k] = v
+        m.RWMutex.Unlock()
+}</span>
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">package parser
+
+import (
+        "fmt"
+        "go/ast"
+        "io"
+        "net/http"
+        "os"
+)
+
+var StderrWriter io.Writer = os.Stderr
+
+func panicf(msg string, args ...any) <span class="cov0" title="0">{
+        panic(fmt.Sprintf(msg, args...))</span>
+}
+
+func debugBreakpointHere(...any) {<span class="cov0" title="0">
+        // just a function for debugging
+}</span>
+
+func IsSelectorExpr(expr ast.Expr) bool <span class="cov0" title="0">{
+        _, ok := expr.(*ast.SelectorExpr)
+        return ok
+}</span>
+
+func isPublicName(name string) (isPublic bool) <span class="cov0" title="0">{
+        if len(name) == 0 </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">if isLower(name[0]) </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">isPublic = true
+</span>end:
+        <span class="cov0" title="0">return isPublic</span>
+}
+
+func isLower(ch byte) bool <span class="cov0" title="0">{
+        return 'a' &lt;= ch &amp;&amp; ch &lt;= 'z'
+}</span>
+
+func Close(c io.Closer, f func(err error)) <span class="cov0" title="0">{
+        f(c.Close())
+}</span>
+
+func WarnOnError(err error) <span class="cov0" title="0">{
+        if err != nil </span><span class="cov0" title="0">{
+                _, _ = fmt.Fprintln(StderrWriter, err.Error())
+        }</span>
+}
+
+func CheckURL(url string) (status int, err error) <span class="cov0" title="0">{
+        var resp *http.Response
+
+        resp, err = http.Get(url)
+        if err != nil </span><span class="cov0" title="0">{
+                goto end</span>
+        }
+        <span class="cov0" title="0">defer Close(resp.Body, WarnOnError) // Make sure to close the response body.
+
+        status = resp.StatusCode
+        if status &lt; 200 || status &gt; 299 </span><span class="cov0" title="0">{
+                err = fmt.Errorf("received HTTP status code %d from %s", status, url)
+                goto end</span>
+        }
+end:
+        <span class="cov0" title="0">return status, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package parser
+
+type Variables []*Variable
+type Variable struct {
+        Name string
+        Type string
+}
+
+func NewVariable(t string, name string) *Variable <span class="cov0" title="0">{
+        return &amp;Variable{
+                Name: name,
+                Type: t,
+        }
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
